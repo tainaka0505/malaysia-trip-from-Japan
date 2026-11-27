@@ -15,7 +15,6 @@ App.data.hotelAreas = [
   { id: "penang", name: "ペナン", bkDate: "2/23", note: "観光の中心はジョージタウン（世界遺産地区）。海のリゾートは島の北のバトゥ・フェリンギ（ジョージタウンまで車で30〜40分）。日程では2/26〜27の2泊（2/26はIconic Regency Service Residences＝空港寄りのスンガイ・ニボン、2/27はパークロイヤル。どちらも予約済み）。" },
   { id: "taiping", name: "タイピン", bkDate: "2/26", note: "日程ではイポー（タンブン）泊になっているが、タイピン・クアラスプタンをゆっくり回るならこちらに泊まる手もある。" },
   { id: "ipoh", name: "イポー", bkDate: "2/26", note: "食べ歩きなら旧市街・新市街。温泉や石灰岩の山の景色を楽しむならタンブン地区（中心から車で15〜20分）。日程では2/28の1泊（旧市街・新市街の安い宿）。3/1〜2はキャメロン・ハイランドに2泊。" },
-  { id: "melaka", name: "マラッカ", bkDate: "2/27", note: "ジョンカー通りと川沿いに泊まれば、夜市・リバークルーズ・デコ人力車まで歩いて行ける。今回の日程では行かない。" },
   { id: "kl", name: "クアラルンプール", bkDate: "2/28", note: "食べ歩きと夜はブキッ・ビンタン、空港・ETSへの移動はKLセントラルが便利。日程では3/2の1泊。3/3は夜中0:25の便で上海へ出るので、チェックアウト後に荷物を預けられる宿か、3/3まで延長してシャワーを浴びられる宿が楽。" },
 ];
 App.data.hotels = [
@@ -178,44 +177,15 @@ App.data.hotels = [
     price: "RM140前後（2人）", bk: "RM141", score: "7.2（180件）",
     vibe: "共用バスルームのホステル。", sells: [], fac: [], rooms: "", note: "", img: [] },
 
-  /* ================= マラッカ ================= */
-  { id: "majesticmk", area: "melaka", tier: "hi", name: "ザ・マジェスティック・マラッカ", en: "The Majestic Malacca (Small Luxury Hotels of the World)", zone: "旧市街の端（川沿い）",
-    price: "RM570〜700前後", bk: "RM665", score: "8.9（1,138件）",
-    vibe: "1920年代の海峡植民地時代の邸宅を、当時の磁器タイルの床とチーク材の建具を残して改装した「小さな高級ホテル」。マラッカ川のほとりで、500年続くポルトガル系マレー人（クリスタン）の文化をテーマにしている。",
-    sells: ["コンデナスト・トラベラー読者投票で東南アジア1位に選ばれたことがある", "プラナカン（ニョニャ）の伝統療法のスパ「Spa Village Malacca」", "クリスタン料理（ポルトガル系の家庭料理）"],
-    fac: ["屋外プール、ジム、図書室", "街歩き・自転車の文化体験プログラム"],
-    rooms: "木の引き戸で寝室と浴室を仕切るオープンな造り。最上階に約70㎡のスイートが2つ。",
-    note: "ジョンカー通りまで約1.2km（徒歩15分）。",
-    off: "https://www.majesticmalacca.com/",
-    img: ["https://www.majesticmalacca.com/wp-content/uploads/2026/02/home-1-1-1024x768.jpg", "https://www.majesticmalacca.com/wp-content/uploads/2026/02/Home-2-2.jpg", "https://www.majesticmalacca.com/wp-content/uploads/2026/02/ac_suites-1024x406.jpg"] },
-  { id: "doubletreemk", area: "melaka", tier: "hi", name: "ダブルツリー・バイ・ヒルトン・マラッカ", en: "DoubleTree by Hilton Melaka", zone: "ハッテン・シティ（旧市街まで約2km）",
-    price: "RM470前後〜", bk: "空室なし（10/11時点）", score: "8.6（1,654件）",
-    vibe: "海峡を見下ろす高層ホテル。現代的で設備が新しく、家族連れにも人気。",
-    sells: ["海峡が見えるインフィニティプール", "チェックインのときに温かいクッキー（ダブルツリー名物）", "キッズクラブ"],
-    fac: ["サウナ・スチームルーム、ジム", "Makan Kitchen（マレー・中華・インド料理のライブキッチン）、Tosca（イタリアン）"],
-    rooms: "市街か海峡の景色。リビング付きのスイートも。", note: "夜市へはGrabで。",
-    off: "https://www.hilton.com/en/hotels/mkzmmdi-doubletree-melaka/",
-    img: ["https://www.hilton.com/im/en/MKZMMDI/22464379/exterior-shot-morning-0431-04-rgb-.jpg?impolicy=crop&cw=5000&ch=2799&gravity=NorthWest&xposition=0&yposition=500&rw=768&rh=430", "https://www.hilton.com/im/en/MKZMMDI/5280345/mkzmmdi-tosca-outdoor3.jpg?impolicy=crop&cw=3000&ch=1679&gravity=NorthWest&xposition=0&yposition=160&rw=768&rh=430"] },
-  { id: "babahouse", area: "melaka", tier: "mid", name: "ババ・ハウス", en: "Baba House Melaka", zone: "ジョンカー通りのすぐ横",
-    price: "RM290〜740前後", bk: "空室なし（10/11時点）", score: "8.7（2,374件）",
-    vibe: "ニョニャ（プラナカン）様式のショップハウスを使ったホテル。", sells: ["夜市まで1分", "プラナカン様式の中庭"], fac: ["レストラン2つ、ジム、テラス"], rooms: "", note: "", img: [] },
-  { id: "jonkered", area: "melaka", tier: "mid", name: "ジョンカーレッド・ヘリテージ", en: "JonkeRED Heritage Hotel", zone: "旧市街の中心（川沿い）",
-    price: "RM360前後", bk: "RM361", score: "8.5（1,130件）",
-    vibe: "赤い外観と、インダストリアルなデザインの客室。", sells: ["ジョンカー通りまで約1分"], fac: [], rooms: "ツインかダブルのみ。", note: "", img: [] },
-  { id: "gingerflower", area: "melaka", tier: "mid", name: "ジンジャーフラワー・ブティック", en: "Gingerflower Boutique Hotel", zone: "ジョンカー通り",
-    price: "RM290前後〜", bk: "空室なし（10/11時点）", score: "8.2（795件）",
-    vibe: "木の床と大理石のバスルームの、落ち着いたブティックホテル。", sells: ["ジョンカー通り沿い", "大人数で泊まれるスイートもある"], fac: [], rooms: "", note: "", img: [] },
-  { id: "nesthouse", area: "melaka", tier: "mid", name: "ザ・ネスト・ハウス", en: "The Nest House", zone: "旧市街から徒歩10分",
-    price: "RM290前後", bk: "RM288", score: "8.9（345件）",
-    vibe: "庭のある静かな宿。", sells: ["駐車場無料"], fac: [], rooms: "", note: "", img: [] },
-  { id: "hotelhong", area: "melaka", tier: "low", name: "ホテル・ホン", en: "Hotel Hong", zone: "中心部（0.5km）",
-    price: "RM80前後", bk: "RM80", score: "8.1（294件）",
-    vibe: "サンテラスのある小さなホテル。", sells: ["安くて中心部に近い"], fac: [], rooms: "", note: "", img: [] },
-  { id: "ckhotel", area: "melaka", tier: "low", name: "CKホテル", en: "CK Hotel", zone: "中心部（0.7km）",
-    price: "RM77前後", bk: "RM77", score: "8.2（36件）",
-    vibe: "シンプルな個室の宿。", sells: [], fac: [], rooms: "", note: "クチコミの件数はまだ少ない。", img: [] },
-  { id: "terranova", area: "melaka", tier: "low", name: "テラ・ノヴァ・ホテル", en: "Terra Nova Hotel", zone: "旧市街まで歩ける",
-    price: "RM115〜230前後", bk: "空室なし（10/11時点）", score: "", vibe: "3人部屋もある手ごろな宿。", sells: [], fac: [], rooms: "", note: "", img: [] },
+
+
+
+
+
+
+
+
+
 
   /* ================= KL ================= */
   { id: "mandarinkl", area: "kl", tier: "hi", name: "マンダリン・オリエンタル", en: "Mandarin Oriental, Kuala Lumpur", zone: "KLCC（ツインタワーの隣）",

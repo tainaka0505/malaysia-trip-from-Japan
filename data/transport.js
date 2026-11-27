@@ -48,27 +48,9 @@ App.data.transport = [
     freq: "便利な路線バスなし", dur: "車で約40分", fare: "Grab 片道 RM40〜60前後（目安）",
     pay: "Grabアプリ", note: "田舎なので帰りのGrabは来にくい。往復で頼むか、半日チャーター（約5,000〜8,000円/台）。", checked: "目安",
   },
-  {
-    id: "sebang-melaka", area: "マラッカ", kind: "car", name: "プラウスバン（タンピン）駅 → マラッカ市内",
-    route: "ETSプラウスバン駅 → マラッカ旧市街（約35km）",
-    freq: "直通の便利なバスなし", dur: "車で約30〜40分", fare: "Grab RM45〜60前後（目安）",
-    pay: "Grabアプリ", note: "夜20時ごろの到着なので、駅でGrabを呼ぶ。つながりにくいときに備えて、ホテルに送迎を頼むのも手。",
-    checked: "2026年10月", url: "https://www.rome2rio.com/s/Pulau-Sebang/Sentral-Melaka-Terminal",
-  },
-  {
-    id: "melaka-kl", area: "マラッカ", kind: "bus", name: "長距離バス マラッカ・セントラル → KL（TBS）",
-    route: "マラッカ・セントラル → TBS（KLの南のバスターミナル。電車でKLセントラルへ約15分）",
-    times: [["始発", "5:00"], ["最終", "23:45"]],
-    freq: "1日30本以上（ほぼ30分ごと）", dur: "約2時間（渋滞すると3時間）", fare: "RM12〜20",
-    pay: "窓口、またはeasybook・Busonlineticketで予約", note: "日曜の午後はKL行きが混むので、前日までに予約しておく。",
-    checked: "2026年10月", url: "https://12go.asia/en/travel/melaka-sentral/tbs-kuala-lumpur",
-  },
-  {
-    id: "melaka-17", area: "マラッカ", kind: "bus", name: "Panorama Melaka 17番（セントラル ⇄ オランダ広場）",
-    route: "マラッカ・セントラル ⇄ オランダ広場周辺",
-    freq: "15〜30分に1本ほど", dur: "約15〜20分", fare: "RM2前後", pay: "現金",
-    note: "荷物が多いときはGrab（約15分）が楽。", checked: "目安",
-  },
+
+
+
   {
     id: "klia-ekspres", area: "KL", kind: "train", name: "KLIAエクスプレス（KLセントラル ⇄ 空港）",
     route: "KLセントラル ⇄ KLIA ターミナル1 / ターミナル2",

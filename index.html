@@ -622,57 +622,73 @@ input.mono,.input.mono{font-family:var(--f-body);font-size:16px}
 .mz-cat.c-rare{background:var(--z-coral)} .mz-cat.c-exp{background:var(--z-leaf);color:#fff}
 .ht-h{border-bottom:3px dotted var(--z-coral)}
 
-/* ---------- スポット：エリアの見開き（地図＋番号＋情報） ---------- */
-.zs-sec{margin:30px -16px 0;padding:0 0 18px;background:color-mix(in srgb,var(--ac) 9%,var(--bg));border-radius:0}
-@media (min-width:900px){.zs-sec{margin:30px 0 0;border-radius:28px;overflow:hidden}}
-.zs-open{position:relative;height:210px;overflow:hidden}
+/* ---------- スポット：エリアの見開き（枠なしの誌面ふう） ---------- */
+.zs-sec{position:relative;margin:34px -16px 0;padding:0 0 26px;background:color-mix(in srgb,var(--ac) 10%,var(--bg))}
+.zs-sec::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:12px;background:radial-gradient(circle at 10px 0,color-mix(in srgb,var(--ac) 10%,var(--bg)) 9px,transparent 10px) 0 0/20px 12px repeat-x}
+@media (min-width:900px){.zs-sec{margin:34px 0 0;border-radius:32px}}
+.zs-open{position:relative;height:300px;overflow:hidden}
 .zs-open .mz-ph{position:absolute;inset:0;height:100%}
-.zs-open .mz-ph img{clip-path:polygon(0 0,100% 0,100% 86%,86% 90%,72% 85%,58% 91%,44% 86%,30% 92%,15% 86%,0 91%)}
-.zs-open .z-torn{position:absolute;left:14px;top:14px;transform:rotate(-3deg)}
-.zs-open .z-flower{position:absolute;right:14px;top:14px}
-.zs-title{padding:4px 16px 0}
-.zs-title h2{font-size:1.65rem;line-height:1.3;margin:0;color:var(--ac)}
-.zs-title p{margin:2px 0 0;font-size:.9rem;font-weight:700;font-family:var(--f-maru)}
-.zs-map{margin:6px 16px 0;position:relative}
-.zs-map-svg{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 10px rgb(80 50 30 / .08))}
+.zs-open .mz-ph img{clip-path:polygon(0 0,100% 0,100% 82%,86% 88%,72% 82%,58% 90%,44% 84%,30% 91%,15% 84%,0 90%)}
+.zs-open::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgb(0 0 0 / .35));pointer-events:none;clip-path:polygon(0 0,100% 0,100% 82%,86% 88%,72% 82%,58% 90%,44% 84%,30% 91%,15% 84%,0 90%)}
+.zs-open .z-torn{position:absolute;left:14px;top:14px;transform:rotate(-4deg);z-index:1}
+.zs-open .z-flower{position:absolute;right:14px;top:14px;z-index:1}
+.zs-big-title{position:absolute;left:16px;bottom:40px;z-index:1;margin:0;font-size:2.6rem;line-height:1.1;color:#fff;text-shadow:3px 3px 0 var(--ac),0 2px 12px rgb(0 0 0 / .35);transform:rotate(-2deg)}
+.zs-hlead{margin:2px 18px 0;font:400 17px/1.5 var(--f-hand);color:var(--ink)}
+.zs-hlead small{font:700 12px var(--f-maru);color:var(--ac)}
+.zs-map{margin:4px 8px 0;position:relative}
+.zs-map-svg{display:block;width:100%;height:auto}
 .zs-pin{cursor:pointer}
 .zs-pn{font:700 13px var(--f-maru)}
 .zs-pl{cursor:pointer;font:400 11.5px var(--f-head);fill:#3A3330;paint-order:stroke;stroke:#fff;stroke-width:3px}
-.zs-sg{font:700 17px var(--f-en);fill:var(--ac);paint-order:stroke;stroke:#fff;stroke-width:4px}
-.zs-idx{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
-.zs-idx button{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--ac);background:#fff;border-radius:999px;padding:2px 10px 2px 3px;font:700 12px var(--f-maru);color:var(--ink)}
-.zs-idx b{width:20px;height:20px;border-radius:50%;background:#fff;color:var(--ac);border:1.5px solid var(--ac);font-size:11px;line-height:17px;text-align:center}
+.zs-sg{font:700 18px var(--f-en);fill:var(--ac);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.zs-idx{margin:4px 10px 0;display:flex;flex-wrap:wrap;gap:2px 12px;line-height:1.6}
+.zs-idx button{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:0;font:700 12.5px var(--f-maru);color:var(--ink)}
+.zs-idx b{width:19px;height:19px;border-radius:50%;background:#fff;color:var(--ac);border:1.5px solid var(--ac);font-size:10.5px;line-height:16px;text-align:center}
 .zs-idx .in b{background:var(--ac);color:#fff}
-.zs-map-leg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font:700 11px var(--f-maru)}
+.zs-map-leg{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 10px 0;font:700 11px var(--f-maru)}
 .zs-map-leg span{display:inline-flex;align-items:center;gap:4px}
 .zs-map-leg i{width:12px;height:12px;border-radius:50%;display:inline-block}
 .zs-map-leg i.o{border:2.5px solid;background:#fff}
-.zs-bigs{display:grid;gap:14px;padding:14px 16px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
-.zs-big{background:#fff;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;display:flex;flex-direction:column}
-.zs-big-ph{position:relative;aspect-ratio:16/10}
-.zs-big-ph .mz-ph{position:absolute;inset:0;height:100%}
-.zs-big-ph .z-flower{position:absolute;left:10px;top:10px}
-.zs-must{position:absolute;right:10px;top:12px;background:var(--z-yel);color:var(--ink);font:400 13px var(--f-head);padding:3px 10px;border-radius:999px;transform:rotate(4deg);box-shadow:0 2px 4px rgb(0 0 0 / .18)}
-.zs-big-t{padding:10px 14px 14px;display:flex;flex-direction:column;gap:4px}
-.zs-big-t h3{font-size:1.2rem;line-height:1.35;margin:2px 0 0}
-.zs-lead{margin:0;font:700 .9rem/1.5 var(--f-maru);color:var(--ac)}
-.zs-info{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.78rem;color:#5a4f48;margin-top:2px}
-.zs-info span{display:inline-flex;align-items:center;gap:4px}
-.zs-info i{font-style:normal;font:700 10px var(--f-maru);color:#fff;background:#8a7f78;border-radius:4px;padding:1px 5px}
-.zs-info i.k-d{background:var(--ac)} .zs-info span.on{color:var(--ac);font-weight:700}
-.zs-bubble{position:relative;margin-top:8px;background:var(--surface2);border-radius:16px;padding:8px 12px;font-size:.82rem;line-height:1.6}
-.zs-bubble::before{content:"";position:absolute;left:22px;top:-9px;border:9px solid transparent;border-top:0;border-bottom-color:var(--surface2)}
-.zs-bubble b{display:block;font:400 15px var(--f-hand);color:var(--z-coral)}
-.zs-sub{padding:16px 16px 0}
-.zs-minis{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:8px 16px 0}
-@media (min-width:700px){.zs-minis{grid-template-columns:repeat(3,1fr)}}
-.zs-mini{display:flex;flex-direction:column;gap:3px;text-align:left;border:0;background:#fff;border-radius:18px;padding:6px 6px 10px;box-shadow:var(--shadow);color:var(--ink);min-width:0}
-.zs-mini-ph{position:relative}
-.zs-mini-ph .mz-ph{height:96px;border-radius:50% 50% 46% 54% / 40% 44% 56% 60%}
-.zs-no{position:absolute;left:-2px;top:-2px;width:26px;height:26px;border-radius:50%;color:#fff;font:700 13px/26px var(--f-maru);text-align:center;border:2px solid #fff}
-.zs-mini strong{font:400 .95rem/1.35 var(--f-head);padding:2px 4px 0}
-.zs-mini .clamp2{padding:0 4px}
-.zs-mini .zs-info{padding:0 4px;font-size:.7rem}
+/* 記事：写真と文を左右にずらす */
+.zfs{padding:10px 16px 0}
+.zf{position:relative;display:grid;grid-template-columns:57% minmax(0,1fr);gap:4px 14px;align-items:center;margin:28px 0 0;cursor:pointer}
+.zf.alt{grid-template-columns:minmax(0,1fr) 57%}
+.zf.alt .zf-ph{order:2}
+.zf-ph{position:relative;aspect-ratio:1/1}
+.zf-ph .mz-ph{position:absolute;inset:0;height:100%}
+.zf-blob .zf-ph .mz-ph{border-radius:58% 42% 50% 50% / 46% 52% 48% 54%}
+.zf-circle .zf-ph .mz-ph{border-radius:50%;border:6px solid #fff;box-shadow:0 4px 12px rgb(0 0 0 / .14)}
+.zf-tilt .zf-ph .mz-ph{border:7px solid #fff;box-shadow:0 4px 12px rgb(0 0 0 / .16);transform:rotate(-3deg)}
+.zf-tilt.alt .zf-ph .mz-ph{transform:rotate(3deg)}
+.zf-wave .zf-ph .mz-ph{clip-path:polygon(0 6%,10% 0,22% 5%,34% 0,46% 6%,58% 0,70% 5%,82% 0,94% 6%,100% 2%,100% 94%,90% 100%,78% 95%,66% 100%,54% 94%,42% 100%,30% 95%,18% 100%,6% 94%,0 98%)}
+.zf-tape{position:absolute;left:50%;top:-6px;width:64px;height:18px;margin-left:-32px;background:rgb(246 185 59 / .8);transform:rotate(-5deg);z-index:1}
+.zf-ph .z-flower{position:absolute;left:-6px;top:-10px;z-index:2}
+.zf.alt .zf-ph .z-flower{left:auto;right:-6px}
+.zs-must{position:absolute;right:-4px;bottom:6px;z-index:2;background:var(--z-yel);color:var(--ink);font:400 13px var(--f-head);padding:4px 11px;border-radius:999px;transform:rotate(6deg);box-shadow:0 2px 4px rgb(0 0 0 / .18)}
+.zf.alt .zs-must{right:auto;left:-4px;transform:rotate(-6deg)}
+.zf-t{min-width:0}
+.zf-tags{font:700 11px var(--f-maru);color:var(--ac);letter-spacing:.02em}
+.zf-t h3{font-size:1.18rem;line-height:1.35;margin:2px 0 4px}
+.zf-lead{margin:0 0 6px;font:700 .84rem/1.55 var(--f-maru);color:var(--ink);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--z-yel) 55%,transparent) 62%);display:inline}
+.zf-info{margin:6px 0 0;font-size:.76rem;line-height:1.7;color:#5a4f48}
+.zf-info b{color:var(--ac);font:700 11px var(--f-maru);margin-right:5px}
+.zf-day{display:inline-block;margin-top:2px;font:700 18px var(--f-en);color:var(--ac);transform:rotate(-3deg)}
+.zf-note{grid-column:1/-1;position:relative;margin:2px 0 0;padding:0 4px 0 56px;font-size:.82rem;line-height:1.65;color:#5a4f48}
+.zf.alt .zf-note{padding:0 56px 0 4px;text-align:right}
+.zf-note b{display:block;font:400 16px var(--f-hand);color:var(--z-coral)}
+.zf-arrow{position:absolute;left:4px;top:-12px;width:46px;height:32px;color:var(--ac);transform:scaleY(-1) rotate(-10deg)}
+.zf.alt .zf-arrow{left:auto;right:4px;transform:scale(-1,-1) rotate(-10deg)}
+/* 時間があれば：丸い写真をちらす */
+.zs-sub{padding:26px 18px 0;text-align:center}
+.zs-sub .z-hand{font-size:19px;color:var(--ac)}
+.zms{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 6px;padding:10px 10px 0}
+.zm{width:31%;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:0;color:var(--ink);transform:rotate(var(--r))}
+.zm:nth-child(3n+2){margin-top:18px}
+.zm-ph{position:relative;width:100%}
+.zm-ph .mz-ph{aspect-ratio:1/1;height:auto;border-radius:50%;border:4px solid #fff;box-shadow:0 3px 8px rgb(0 0 0 / .13)}
+.zs-no{position:absolute;left:0;top:0;z-index:2;width:26px;height:26px;border-radius:50%;color:#fff;font:700 13px/22px var(--f-maru);text-align:center;border:2px solid #fff}
+.zm strong{font:400 .86rem/1.3 var(--f-head);margin-top:3px}
+.zm span{font-size:.7rem;line-height:1.4;color:var(--muted)}
 
 </style>
 </head>
@@ -717,7 +733,7 @@ const FILES = [
   "modules/itinerary.js", "modules/map.js", "modules/spots.js", "modules/transit.js", "modules/split.js",
   "modules/packing.js", "modules/guide.js", "modules/hotels.js",
 ];
-const V = "202611281800";
+const V = "202611281830";
 async function boot(pass) {
   for (const f of FILES) {
     await new Promise((ok) => {

@@ -67,25 +67,31 @@ App.register({
       s.price ? h("span", null, h("i", { class: "k-p" }, "料金"), cut(s.price, n || 14)) : null,
       ORDER[s.id] ? h("span", { class: "on" }, h("i", { class: "k-d" }, "予定"), md(ORDER[s.id].date) + "に行く") : null);
 
-    // 番号つきの大きいカード
-    const feature = (s, no, col) =>
-      h("article", { class: "zs-big", tabindex: "0", role: "button", onclick: () => detail(s), onkeydown: (e) => { if (e.key === "Enter") detail(s); } },
-        h("div", { class: "zs-big-ph" }, photo(s),
+    // 写真の切り抜き方（順番に変えて、誌面っぽくばらけさせる）
+    const SHAPES = ["blob", "tilt", "circle", "wave"];
+    const ARROW = '<svg viewBox="0 0 60 40" aria-hidden="true"><path d="M4 34 C 14 10, 34 4, 52 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M44 4 L53 10 L45 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    // 大きい記事（写真と文章を左右にずらして置く。枠なし）
+    const feature = (s, no, col, k) =>
+      h("article", { class: "zf zf-" + SHAPES[k % SHAPES.length] + (k % 2 ? " alt" : ""), tabindex: "0", role: "button", onclick: () => detail(s), onkeydown: (e) => { if (e.key === "Enter") detail(s); } },
+        h("div", { class: "zf-ph" }, photo(s),
           h("span", { class: "z-flower", style: { color: col }, html: FL + "<span>" + String(no).padStart(2, "0") + "</span>" }),
-          s.pick ? h("span", { class: "zs-must" }, "必見") : null),
-        h("div", { class: "zs-big-t" },
-          h("div", { class: "mz-cats" }, catTags(s, 3)),
+          s.pick ? h("span", { class: "zs-must" }, "必見！") : null,
+          k % SHAPES.length === 1 ? h("i", { class: "zf-tape" }) : null),
+        h("div", { class: "zf-t" },
+          h("div", { class: "zf-tags" }, (s.cat || []).slice(0, 3).map((c) => "#" + (catName[c] || c)).join(" ")),
           h("h3", null, s.name),
-          s.lead ? h("p", { class: "zs-lead" }, s.lead) : null,
-          infoRow(s, 18),
-          s.jp ? h("div", { class: "zs-bubble" }, h("b", null, "日本と違う！"), s.jp) : null));
-    // 小さいカード（2列）
-    const item = (s, no, col) =>
-      h("button", { class: "zs-mini", onclick: () => detail(s) },
-        h("div", { class: "zs-mini-ph" }, photo(s, "sq"), h("span", { class: "zs-no", style: { background: col } }, no)),
+          s.lead ? h("p", { class: "zf-lead" }, s.lead) : null,
+          h("p", { class: "zf-info" },
+            s.stay ? [h("b", null, "時間"), cut(s.stay, 16), h("br")] : null,
+            s.price ? [h("b", null, "料金"), cut(s.price, 16), h("br")] : null,
+            ORDER[s.id] ? h("span", { class: "zf-day" }, md(ORDER[s.id].date) + " に行く！") : null)),
+        s.jp ? h("div", { class: "zf-note" }, h("span", { class: "zf-arrow", html: ARROW }), h("b", null, "日本と違う！"), h("span", null, s.jp)) : null);
+    // 小さいの（丸い写真をちらす）
+    const item = (s, no, col, k) =>
+      h("button", { class: "zm", style: { "--r": ((k % 3) - 1) * 3 + "deg" }, onclick: () => detail(s) },
+        h("div", { class: "zm-ph" }, photo(s, "sq"), h("span", { class: "zs-no", style: { background: col } }, no)),
         h("strong", null, short(s.name)),
-        h("span", { class: "small muted clamp2" }, s.lead || s.desc),
-        infoRow(s, 10));
+        h("span", null, cut(s.lead || s.desc, 22)));
 
     // 番号つきのルート地図（実際の位置関係を保ちつつ、点が重ならないように間隔をならした絵地図）
     function routeMap(list, col) {
@@ -107,10 +113,9 @@ App.register({
       const f = (v) => v.toFixed(1);
       let svg = '<svg viewBox="0 0 ' + W + " " + H + '" class="zs-map-svg" aria-hidden="true">';
       svg += '<defs><pattern id="zdots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="rgba(58,51,48,.13)"/></pattern></defs>';
-      svg += '<rect x="2" y="2" width="' + (W - 4) + '" height="' + (H - 4) + '" rx="22" fill="#fff"/><rect x="2" y="2" width="' + (W - 4) + '" height="' + (H - 4) + '" rx="22" fill="url(#zdots)"/>';
       // エリアのかたまり（点を太い線でつないだ、ふんわりした陸っぽい形）
       const hull = (() => { const q = pts.map((x) => x.p).sort((a, b) => a[0] - b[0] || a[1] - b[1]); if (q.length < 3) return q; const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); const lo = [], up = []; for (const p of q) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); } for (const p of q.slice().reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); } return lo.slice(0, -1).concat(up.slice(0, -1)); })();
-      svg += '<polygon points="' + hull.map((p) => f(p[0]) + "," + f(p[1])).join(" ") + '" fill="' + col + '" fill-opacity=".12" stroke="' + col + '" stroke-opacity=".12" stroke-width="46" stroke-linejoin="round"/>';
+      svg += '<polygon points="' + hull.map((p) => f(p[0]) + "," + f(p[1])).join(" ") + '" fill="#fff" fill-opacity=".85" stroke="#fff" stroke-opacity=".85" stroke-width="54" stroke-linejoin="round"/>';
       if (route.length > 1) {
         svg += '<polyline points="' + route.map((x) => f(x.p[0]) + "," + f(x.p[1])).join(" ") + '" fill="none" stroke="' + col + '" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" stroke-linejoin="round"/>';
         const [sx, sy] = route[0].p;
@@ -137,7 +142,7 @@ App.register({
       svg += "</svg>";
       const box = h("div", { class: "zs-map", html: svg });
       box.addEventListener("click", (e) => { const g = e.target.closest(".zs-pin,.zs-pl"); if (g) { const s = spots.find((y) => y.id === g.dataset.id); if (s) detail(s); } });
-      box.append(h("ol", { class: "zs-idx" }, list.map((x) => h("li", null, h("button", { class: ORDER[x.s.id] ? "in" : "", onclick: () => detail(x.s) }, h("b", null, x.no), short(x.s.name))))));
+      box.append(h("p", { class: "zs-idx" }, list.map((x) => h("button", { class: ORDER[x.s.id] ? "in" : "", onclick: () => detail(x.s) }, h("b", null, x.no), short(x.s.name)))));
       box.append(h("div", { class: "zs-map-leg" }, h("span", null, h("i", { style: { background: col } }), "旅程で行く"), h("span", null, h("i", { class: "o", style: { borderColor: col } }), "行けたら"), h("span", { class: "muted" }, "位置はだいたい。番号を押すと詳しく")));
       return box;
     }
@@ -167,14 +172,12 @@ App.register({
             h("header", { class: "zs-open" },
               cover ? photo(cover, "", i === 0) : null,
               h("div", { class: "z-torn" }, h("small", null, "SPOT GUIDE " + String(areas.indexOf(a) + 1).padStart(2, "0")), h("b", null, a.kicker || "")),
+              h("h2", { class: "zs-big-title" }, a.name.replace(/（.*?）/, "")),
               h("span", { class: "z-flower", style: { color: col }, html: FL + "<span>" + ss.length + "</span>" })),
-            h("div", { class: "zs-title" },
-              h("h2", null, a.name),
-              a.lead ? h("p", null, a.lead) : null,
-              h("div", { class: "z-meter" }, h("span", null, "スポット", h("b", null, String(ss.length))), h("span", null, "旅程で行く", h("b", null, String(nIn))))),
+            h("p", { class: "zs-hlead" }, a.lead || "", h("br"), h("small", null, "旅程で行くのは " + nIn + " か所、ほかは時間があれば")),
             routeMap(list2, col),
-            big.length ? h("div", { class: "zs-bigs" }, big.map((x) => feature(x.s, x.no, col))) : null,
-            small.length ? [h("div", { class: "zs-sub" }, h("span", { class: "z-hand" }, "時間があれば、ここも！")), h("div", { class: "zs-minis" }, small.map((x) => item(x.s, x.no, col)))] : null
+            big.length ? h("div", { class: "zfs" }, big.map((x, k) => feature(x.s, x.no, col, k))) : null,
+            small.length ? [h("div", { class: "zs-sub" }, h("span", { class: "z-hand" }, "時間があれば、ここも！")), h("div", { class: "zms" }, small.map((x, k) => item(x.s, x.no, col, k)))] : null
           );
         })
       );

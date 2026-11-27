@@ -96,10 +96,6 @@ App.data.spotPhotos = {
 "f": "img/spots/jalanalor.jpg",
 "c": "Alexander Synaptic / CC BY-SA 4.0 / Wikimedia Commons（Jalan Alor Kuala Lumpur.jpg）"
 },
-"jonker": {
-"f": "img/spots/jonker.jpg",
-"c": "Philip Mallis / CC BY-SA 2.0 / Wikimedia Commons（Jonker Street Night Market in Melaka, Malaysia.jpg）"
-},
 "jugra": {
 "f": "img/spots/jugra.jpg",
 "c": "Slleong / CC0 / Wikimedia Commons（Jugra Hill 3.jpg）"
@@ -132,10 +128,6 @@ App.data.spotPhotos = {
 "f": "img/spots/klcc.jpg",
 "c": "Bruce Poon / CC BY-SA 4.0 / Wikimedia Commons（Petronas twin towers at night.jpg）"
 },
-"klebang": {
-"f": "img/spots/klebang.jpg",
-"c": "Chongkian / CC BY-SA 4.0 / Wikimedia Commons（Klebang Beach.JPG）"
-},
 "kltower": {
 "f": "img/spots/kltower.jpg",
 "c": "Frostpolar / CC BY-SA 4.0 / Wikimedia Commons（Sky Deck at Kuala Lumpur Tower (Menara KL), Malaysia on 28 July 2020 at 172844.jpg）"
@@ -156,14 +148,6 @@ App.data.spotPhotos = {
 "f": "img/spots/mamak.jpg",
 "c": "Alpha from Melbourne, Australia / CC BY-SA 2.0 / Wikimedia Commons（Roti Canai - Old Town Kopitiam Mamak AUD4 (4273370187).jpg）"
 },
-"masjidselat": {
-"f": "img/spots/masjidselat.jpg",
-"c": "CEphoto, Uwe Aranas / CC BY-SA 3.0 / Wikimedia Commons（Malacca Malaysia Malacca-Straits-Mosque-01.jpg）"
-},
-"melaka": {
-"f": "img/spots/melaka.jpg",
-"c": "Marcin Konsek / CC BY-SA 4.0 / Wikimedia Commons（2016 Malakka, Plac Holenderski (05).jpg）"
-},
 "melawati": {
 "f": "img/spots/melawati.jpg",
 "c": "Leonard Reback / CC BY-SA 4.0 / Wikimedia Commons（Monkeys bukit melawati.jpg）"
@@ -171,10 +155,6 @@ App.data.spotPhotos = {
 "mirrorlake": {
 "f": "img/spots/mirrorlake.jpg",
 "c": "Ronykr / CC BY-SA 4.0 / Wikimedia Commons（Mirror Lake 2 (Tasik Cermin 2) Ipoh, Malaysia.jpg）"
-},
-"morten": {
-"f": "img/spots/morten.jpg",
-"c": "*angys* / CC BY-SA 4.0 / Wikimedia Commons（Jambatan Kampung Morten.jpg）"
 },
 "mosque": {
 "f": "img/spots/mosque.jpg",
@@ -204,10 +184,6 @@ App.data.spotPhotos = {
 "f": "img/spots/pulauaman.jpg",
 "c": "Dreamtrooper / CC BY-SA 3.0 / Wikimedia Commons（Pulau Aman.JPG）"
 },
-"pulaubesar": {
-"f": "img/spots/pulaubesar.jpg",
-"c": "Adiputera / CC BY-SA 4.0 / Wikimedia Commons（Pulau Besar beach.jpg）"
-},
 "putrajaya": {
 "f": "img/spots/putrajaya.jpg",
 "c": "Azuladnan / CC BY-SA 4.0 / Wikimedia Commons（Putra Mosque being reflected in the lake (crop).jpg）"
@@ -215,10 +191,6 @@ App.data.spotPhotos = {
 "ramadan": {
 "f": "img/spots/ramadan.jpg",
 "c": "Tofeiku / CC BY-SA 4.0 / Wikimedia Commons（Bazar Ramadan Taman Sejati Ujana.jpg）"
-},
-"rivercruise": {
-"f": "img/spots/rivercruise.jpg",
-"c": "Annette Teng / CC BY 3.0 / Wikimedia Commons（Malacca by Night - panoramio (1).jpg）"
 },
 "sayong": {
 "f": "img/spots/sayong.jpg",
@@ -236,10 +208,6 @@ App.data.spotPhotos = {
 "f": "img/spots/sepetangboat.jpg",
 "c": "WIL / CC BY 2.0 / Wikimedia Commons（Kuala Sepetang Sunset.jpg）"
 },
-"shoes": {
-"f": "img/spots/shoes.jpg",
-"c": "不明 / CC BY-SA 3.0 / Wikimedia Commons（Foot binding shoes 1.jpg）"
-},
 "spicegarden": {
 "f": "img/spots/spicegarden.jpg",
 "c": "Richard N Horne / CC BY-SA 4.0 / Wikimedia Commons（Tropical Spice Garden, Penang island in Malaysia.jpg）"
@@ -252,10 +220,6 @@ App.data.spotPhotos = {
 "f": "img/spots/tambun.jpg",
 "c": "Shafika Tahir / CC BY-SA 4.0 / Wikimedia Commons（Lost Word of Tambun Main Entrance.JPG）"
 },
-"tamingsari": {
-"f": "img/spots/tamingsari.jpg",
-"c": "Taufik / CC BY-SA 4.0 / Wikimedia Commons（I Love Menara Taming Sari.jpg）"
-},
 "tempurung": {
 "f": "img/spots/tempurung.jpg",
 "c": "andre oortgijs / CC BY-SA 3.0 / Wikimedia Commons（Gua Tempurung - panoramio.jpg）"
@@ -267,10 +231,6 @@ App.data.spotPhotos = {
 "thetop": {
 "f": "img/spots/thetop.jpg",
 "c": "Vnonymous / CC BY-SA 4.0 / Wikimedia Commons（KOMTAR Skywalk, George Town, Penang.jpg）"
-},
-"trishawmk": {
-"f": "img/spots/trishawmk.jpg",
-"c": "Marufish from Alor Setar, Malaysia / CC BY-SA 2.0 / Wikimedia Commons（Malacca Trishaw (2494244181).jpg）"
 },
 "trishawpg": {
 "f": "img/spots/trishawpg.jpg",
