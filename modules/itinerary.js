@@ -80,8 +80,8 @@ App.register({
     function handNote(d) {
       const n = d.items.length, mv = d.items.filter((it) => it.type === "move" || it.type === "fly").length;
       if (n >= 12) return ["朝から晩まで", "フル回転！"];
-      if (mv >= 4) return ["移動がんばる", "日！"];
       if (d.items.some((it) => it.type === "fly")) return ["飛行機の日！", "時間に注意"];
+      if (mv >= 4) return ["今日は", "移動がんばる！"];
       return ["今日も", "詰め込むぞ！"];
     }
     function drawDay() {

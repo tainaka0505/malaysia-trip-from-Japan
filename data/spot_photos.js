@@ -283,5 +283,29 @@ App.data.spotPhotos = {
 "ulugeroh": {
 "f": "img/spots/ulugeroh.jpg",
 "c": "diego_cue / CC BY-SA 3.0 / Wikimedia Commons（Rafflesia flower - Cameron Highlands - Malaysia - panoramio.jpg）"
+},
+"maglev": {
+"f": "img/spots/maglev.jpg",
+"c": "kallerna / CC BY-SA 4.0 / Wikimedia Commons（Shanghai Maglev 2.jpg）"
+},
+"yuyuanbazaar": {
+"f": "img/spots/yuyuanbazaar.jpg",
+"c": "Peter K Burian / CC BY-SA 4.0 / Wikimedia Commons（Huxinting Teahouse at the Yu Garden pond, Old City, Shanghai.jpg）"
+},
+"yuyuan": {
+"f": "img/spots/yuyuan.jpg",
+"c": "Hans A. Rosbach / CC BY-SA 3.0 / Wikimedia Commons（Yu Gardens 20090724-03.JPG）"
+},
+"bund": {
+"f": "img/spots/bund.jpg",
+"c": "LosAngelesT / Public domain / Wikimedia Commons（The Bund (Zealotzuo).jpg）"
+},
+"nanjingrd": {
+"f": "img/spots/nanjingrd.jpg",
+"c": "Hermann Luyken / CC0 / Wikimedia Commons（2014.11.15.184722 East Nanjing Road Pedestrian Zone Shanghai.jpg）"
+},
+"lujiazui": {
+"f": "img/spots/lujiazui.jpg",
+"c": "DvTor8303 / CC0 / Wikimedia Commons（Pudong Skyline from The Bund 20260417.jpg）"
 }
 };
