@@ -572,6 +572,7 @@ input.mono,.input.mono{font-family:var(--f-body);font-size:16px}
 .zd-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:polygon(0 0,100% 0,100% 84%,88% 88%,75% 84%,62% 89%,50% 86%,37% 91%,25% 86%,12% 90%,0 86%)}
 .zd-hero .z-torn{position:absolute;left:14px;top:14px;transform:rotate(-4deg)}
 .zd-hero .z-flower{position:absolute;right:14px;top:14px}
+.zd-cap{position:absolute;right:10px;bottom:46px;font:700 10.5px var(--f-maru);color:#fff;background:rgb(0 0 0 / .45);padding:2px 8px;border-radius:999px}
 .zd-head{background:var(--z-peach);padding:4px 18px 16px;border-radius:0 0 28px 28px;position:relative}
 .zd-date{display:flex;align-items:center;gap:8px}
 .zd-date b{font:700 26px var(--f-en)}
@@ -664,7 +665,7 @@ const FILES = [
   "modules/itinerary.js", "modules/map.js", "modules/spots.js", "modules/transit.js", "modules/split.js",
   "modules/packing.js", "modules/guide.js", "modules/hotels.js",
 ];
-const V = "202611281710";
+const V = "202611281720";
 async function boot(pass) {
   for (const f of FILES) {
     await new Promise((ok) => {

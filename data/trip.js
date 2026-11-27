@@ -2,6 +2,7 @@
    items の type: move(移動) / see(観光) / eat(食事) / stay(宿) / fly(飛行機) / note(メモ)
    spot: data/spots.js の id を書くと、その観光地の詳細に飛べる
    train: ETSの列車番号を書くと、時刻表に飛べる
+   photo: その日のページの一番上に出す写真（なければ、その日のスポットの写真を使う）
    status: "booked"（予約済み）/ "plan"（未予約・候補） */
 App.data.trip = {
   name: "マレーシア 2027",
@@ -33,7 +34,7 @@ App.data.trip = {
   ],
   days: [
     {
-      date: "2027-02-26", area: "ペナン", title: "出発、ペナンへ", stay: "Iconic Regency Service Residences（予約済み）",
+      date: "2027-02-26", area: "ペナン", title: "出発、ペナンへ", photo: "https://cf.bstatic.com/xdata/images/hotel/max1024x768/637400769.jpg?k=6876ec16102be7e472af7a7c9680c401e838c804c9826dbedb7b68f9758e05d0&o=", photoNote: "1泊目の宿 Iconic Regency の屋上プール（写真：Booking.com）", stay: "Iconic Regency Service Residences（予約済み）",
       items: [
         { time: "08:00", type: "move", text: "関西空港 第1ターミナルに到着（出発3時間前）。MDACの控えを用意" },
         { time: "11:00", type: "fly", text: "エアアジアX D7 533 関西 → KL（KLIA2）17:30着" },

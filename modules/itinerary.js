@@ -108,7 +108,8 @@ App.register({
       body.replaceChildren(
         h("article", { class: "zd" },
           h("div", { class: "zd-hero" },
-            heroSpot ? h("img", { src: img(heroSpot), alt: "" }) : null,
+            d.photo ? h("img", { src: d.photo, alt: d.photoNote || "", referrerpolicy: "no-referrer" }) : heroSpot ? h("img", { src: img(heroSpot), alt: "" }) : null,
+            d.photoNote ? h("span", { class: "zd-cap" }, d.photoNote) : null,
             h("div", { class: "z-torn" }, h("small", null, "TRAVEL DIARY"), h("b", null, (EN[ak.c] || "MALAYSIA") + " DAY " + (sel + 1))),
             flower(String(sel + 1).padStart(2, "0"))
           ),
