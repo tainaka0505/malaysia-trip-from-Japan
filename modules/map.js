@@ -9,7 +9,7 @@
   const REGIONS = {
     // bounds：地図データがある範囲。これより外にはスクロール・ズームアウトできない
     kl: { name: "KL", full: "クアラルンプール", center: [101.703, 3.148], zoom: 14.2, bounds: [[101.648, 3.064], [101.752, 3.250]], area: [[101.60, 3.03], [101.80, 3.29]] },
-    pg: { name: "ペナン", full: "ペナン", center: [100.335, 5.415], zoom: 14.6, bounds: [[100.173, 5.222], [100.393, 5.501]], area: [[100.15, 5.20], [100.42, 5.52]] },
+    pg: { name: "ペナン", full: "ペナン", center: [100.335, 5.415], zoom: 14.6, bounds: [[100.173, 5.222], [100.453, 5.55]], area: [[100.15, 5.20], [100.47, 5.57]] },
     ip: { name: "イポー", full: "イポー", center: [101.081, 4.598], zoom: 14.8, bounds: [[101.055, 4.553], [101.130, 4.657]], area: [[101.00, 4.52], [101.17, 4.70]] },
   };
   const WORLD = [[98.5, 0.5], [105.5, 7.8]]; // 全体図で動かせる範囲（マレー半島とその周り）
@@ -623,7 +623,7 @@
         close = sheet("オフライン用に保存", h("div", { class: "form" }, label, h("div", { class: "bar" }, bar), h("p", { class: "small muted" }, "Wi-Fiにつながっている時に行ってください（KL・ペナン・イポーで約30MB）。途中で閉じても、保存できた分は残ります。")));
         try {
           const list = await fetch(BASE + "assets.json", { cache: "no-store" }).then((r) => r.json());
-          const cache = await caches.open("mt-data-202611281545"); // sw.js の DATA と同じ名前
+          const cache = await caches.open("mt-data-202611281600"); // sw.js の DATA と同じ名前
           let n = 0;
           const queue = list.slice();
           async function worker() {
