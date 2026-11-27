@@ -483,9 +483,9 @@ h1,h2,h3{font-family:var(--f-head);font-weight:400}
 .tabbar{border-top:0;background:var(--bg)}
 .tabbar::before{content:"";position:absolute;left:0;right:0;top:-5px;height:5px;background:repeating-linear-gradient(90deg,var(--z-coral) 0 6px,var(--z-yel) 6px 12px,var(--z-leaf) 12px 18px,var(--z-sky) 18px 24px,var(--z-plum) 24px 30px)}
 .tab{font-family:var(--f-maru);font-weight:700;gap:3px}
-.tab .ic{width:32px;height:32px;padding:6px;border-radius:50%;border:1.5px solid var(--line);color:#b8ada4}
+.tab-en{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1.5px solid #d8cfc6;font:700 16px/1 var(--f-en);font-style:normal;color:#b8ada4;letter-spacing:0}
 .tab.on{color:var(--z-coral)}
-.tab.on .ic{background:var(--z-coral);border-color:var(--z-coral);color:#fff}
+.tab.on .tab-en{background:var(--z-coral);border-color:var(--z-coral);color:#fff}
 .side-item.on{background:var(--accent-soft);color:var(--z-coral)}
 .side-brand{font-family:var(--f-head)}
 /* 部品 */
@@ -664,7 +664,7 @@ const FILES = [
   "modules/itinerary.js", "modules/map.js", "modules/spots.js", "modules/transit.js", "modules/split.js",
   "modules/packing.js", "modules/guide.js", "modules/hotels.js",
 ];
-const V = "202611281700";
+const V = "202611281710";
 async function boot(pass) {
   for (const f of FILES) {
     await new Promise((ok) => {

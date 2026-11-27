@@ -182,6 +182,8 @@
 
   function renderNav() {
     const nav = document.getElementById("tabbar");
+    // 下のタブに出す英語の短いことば（雑誌ふう）
+    const TAB_EN = { plan: "Plan", map: "Map", spots: "Spot", transit: "Go", split: "Pay", hotels: "Hotel", packing: "Pack", guide: "Tips" };
     const main = modules.filter((m) => m.nav === "main").slice(0, 5);
     const more = modules.filter((m) => !main.includes(m));
     const moreActive = current && more.includes(current);
@@ -189,7 +191,7 @@
       h(
         "button",
         { class: "tab" + (current === m ? " on" : ""), onclick: () => go(m.id), "aria-current": current === m ? "page" : null },
-        App.icon(m.icon),
+        h("i", { class: "tab-en", "aria-hidden": "true", style: (TAB_EN[m.id] || "").length > 4 ? { fontSize: "13px" } : null }, TAB_EN[m.id] || "Go"),
         h("span", null, m.short || m.title)
       );
     nav.replaceChildren(
@@ -197,7 +199,7 @@
       h(
         "button",
         { class: "tab" + (moreActive ? " on" : ""), onclick: openMore, "aria-haspopup": "dialog" },
-        App.icon("grid"),
+        h("i", { class: "tab-en", "aria-hidden": "true", style: moreActive && (TAB_EN[current.id] || "").length > 4 ? { fontSize: "13px" } : null }, moreActive ? TAB_EN[current.id] || "Etc" : "Etc"),
         h("span", null, moreActive ? current.short || current.title : "その他")
       )
     );
