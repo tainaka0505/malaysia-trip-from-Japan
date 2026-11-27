@@ -107,16 +107,22 @@ App.register({
 
     const nExp = spots.filter((s) => (s.cat || []).includes("exp")).length;
     const nRare = spots.filter((s) => (s.cat || []).includes("rare")).length;
-    const coverSpot = spots.find((s) => s.id === "masjidselat" && photos[s.id]) || spots.find((s) => photos[s.id]);
+    const coverSpot = spots.find((s) => s.id === "habitat" && photos[s.id]) || spots.find((s) => s.pick && photos[s.id]) || spots.find((s) => photos[s.id]);
+    const FL = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><circle cx="50" cy="24" r="22"/><circle cx="76" cy="44" r="22"/><circle cx="66" cy="74" r="22"/><circle cx="34" cy="74" r="22"/><circle cx="24" cy="44" r="22"/><circle cx="50" cy="52" r="24"/></g></svg>';
     el.append(
-      h("header", { class: "mz-cover" },
-        coverSpot ? photo(coverSpot, "", true) : null,
-        h("div", { class: "mz-cover-t" },
-          h("span", { class: "mz-no" }, "MALAYSIA 2027 ／ SPOT GUIDE"),
-          h("h2", null, "日本じゃできない、", h("br"), "マレーシア。"),
-          h("p", null, spots.length + "スポット ・ 体験 " + nExp + " ・ 日本では珍しい " + nRare)
-        )
+      h("header", { class: "zs-head" },
+        h("div", { class: "z-torn", style: { transform: "rotate(-3deg)" } }, h("small", null, "SPOT GUIDE"), h("b", null, "MALAYSIA 2027")),
+        h("h2", null, "ここは外せない！", h("br"), h("span", { class: "z-dots" }, h("span", null, "全"), h("span", null, "部")), "まわる見どころ"),
+        h("div", { class: "z-meter" },
+          h("span", null, "スポット", h("b", null, String(spots.length))),
+          h("span", null, "体験", h("b", null, String(nExp))),
+          h("span", null, "日本では珍しい", h("b", null, String(nRare))))
       ),
+      coverSpot ? h("figure", { class: "zs-ph", style: { cursor: "pointer" }, onclick: () => detail(coverSpot) },
+        photo(coverSpot, "", true),
+        h("span", { class: "z-flower", html: FL + "<span>01</span>" }),
+        h("span", { class: "z-hand" }, "いち押し！"),
+        h("figcaption", null, h("strong", null, coverSpot.name), coverSpot.lead ? h("div", { class: "small muted" }, coverSpot.lead) : null)) : null,
       D.spotNote ? h("div", { class: "note" }, icon("info"), h("span", null, D.spotNote)) : null,
       filt, list,
       h("p", { class: "muted small mz-credit" }, "写真：Wikimedia Commons（各写真の撮影者とライセンスは詳細ページに記載）")

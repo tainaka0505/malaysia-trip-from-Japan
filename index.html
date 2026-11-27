@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0E6A55">
+<meta name="theme-color" content="#FFFCF7">
+<meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -12,7 +13,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>マレーシア旅のしおり</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@700&family=Shippori+Mincho+B1:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&family=RocknRoll+One&family=Yusei+Magic&family=Caveat:wght@700&family=Amatic+SC:wght@700&family=Shippori+Mincho+B1:wght@800&display=swap">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
 <style>
 /* レイアウト：スマホは上に見出し・下にタブバー、PCは左にメニュー・中央に1カラム */
@@ -449,6 +450,177 @@ body.wide-view main{max-width:1180px}
 .ht-detail h3{margin-top:16px}
 
 .card.tr.hl{outline:2px solid var(--accent, #c0392b);outline-offset:2px}
+/* =====================================================================
+   旅雑誌ふうデザイン（2026-11 改装）
+   見出し：RocknRoll One／手書きメモ：Yusei Magic／英字：Caveat・Amatic SC
+   色：紙の白＋コーラル・オリーブ・緑・紫・空色。ダークモードでも明るいまま
+   ===================================================================== */
+:root,:root[data-theme="dark"]{
+  --bg:#FFFCF7; --surface:#FFFFFF; --surface2:#FFF4E2; --ink:#3A3330; --muted:#8A7F78; --line:#EFE4D6;
+  --accent:#E8655A; --accent-ink:#FFFFFF; --accent-soft:#FDE5E1; --hi:#E89A1E; --hi-soft:#FFF1D6;
+  --danger:#D0453A; --pos:#3E8F55; --neg:#D0453A;
+  --z-coral:#E8655A; --z-olive:#B5A642; --z-leaf:#5FA36A; --z-plum:#8E6BB0; --z-sky:#7DB8DE; --z-yel:#F6B93B; --z-peach:#F9DCC8; --z-mint:#E6F1F8;
+  --f-head:"RocknRoll One","Zen Maru Gothic",system-ui,sans-serif;
+  --f-hand:"Yusei Magic","Zen Maru Gothic",cursive;
+  --f-en:"Caveat",cursive; --f-en2:"Amatic SC","Caveat",cursive;
+  --f-maru:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif;
+  --r:18px; --r-sm:12px;
+  --shadow:0 1px 2px rgb(80 50 30 / .05),0 6px 18px rgb(80 50 30 / .06);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#FFFCF7; --surface:#FFFFFF; --surface2:#FFF4E2; --ink:#3A3330; --muted:#8A7F78; --line:#EFE4D6;
+  --accent:#E8655A; --accent-ink:#FFFFFF; --accent-soft:#FDE5E1; --hi:#E89A1E; --hi-soft:#FFF1D6;
+  --danger:#D0453A; --pos:#3E8F55; --neg:#D0453A; --shadow:0 1px 2px rgb(80 50 30 / .05),0 6px 18px rgb(80 50 30 / .06); color-scheme:light;}}
+h1,h2,h3{font-family:var(--f-head);font-weight:400}
+.mono{font-family:var(--f-en);font-size:1.12em;letter-spacing:0}
+/* カラフルな市松の帯 */
+.topbar{background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:0}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:repeating-linear-gradient(90deg,var(--z-coral) 0 8px,var(--z-yel) 8px 16px,var(--z-leaf) 16px 24px,var(--z-sky) 24px 32px,var(--z-plum) 32px 40px,transparent 40px 44px)}
+#view-title{font-family:var(--f-head);font-size:1.25rem}
+.brand small{font-family:var(--f-en);font-size:1rem;color:var(--z-coral)}
+.sync{font-family:var(--f-maru);font-weight:700}
+.tabbar{border-top:0;background:var(--bg)}
+.tabbar::before{content:"";position:absolute;left:0;right:0;top:-5px;height:5px;background:repeating-linear-gradient(90deg,var(--z-coral) 0 6px,var(--z-yel) 6px 12px,var(--z-leaf) 12px 18px,var(--z-sky) 18px 24px,var(--z-plum) 24px 30px)}
+.tab{font-family:var(--f-maru);font-weight:700;gap:3px}
+.tab .ic{width:32px;height:32px;padding:6px;border-radius:50%;border:1.5px solid var(--line);color:#b8ada4}
+.tab.on{color:var(--z-coral)}
+.tab.on .ic{background:var(--z-coral);border-color:var(--z-coral);color:#fff}
+.side-item.on{background:var(--accent-soft);color:var(--z-coral)}
+.side-brand{font-family:var(--f-head)}
+/* 部品 */
+.sec{font-family:var(--f-head);font-weight:400;font-size:1.15rem}
+.sec::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--z-coral);box-shadow:8px 0 0 -2px var(--z-yel)}
+.card{border-color:var(--line);border-radius:var(--r)}
+.chip{border:2px solid var(--ink);font-family:var(--f-maru);font-weight:700;background:#fff}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#FFE7A3}
+.pill{font-family:var(--f-maru);font-weight:700}
+.btn{border-radius:999px;font-family:var(--f-maru);font-weight:700;border-width:2px}
+.btn.primary{background:var(--z-coral);border-color:var(--z-coral)}
+.note{background:var(--surface2);border-radius:16px}
+.note .ic{color:var(--z-coral)}
+.seg{background:var(--surface2);border-radius:999px}
+.seg-btn{border-radius:999px;font-family:var(--f-maru);font-weight:700}
+.input,.select{border-radius:14px}
+.sheet-head h2{font-family:var(--f-head)}
+.fab{background:var(--z-coral);font-family:var(--f-maru)}
+.split-sum{background:var(--z-coral)}
+.more-item{background:#fff;border:2px solid var(--line)}
+.more-item .ic{color:var(--z-coral)}
+.gitem.must .lv{background:var(--z-coral)}
+.t-time{font-family:var(--f-en);font-size:1.5rem}
+input.mono,.input.mono{font-family:var(--f-body);font-size:16px}
+/* 雑誌の部品 */
+.z-badge{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;color:#fff;font:400 12.5px/1.05 var(--f-head);text-align:center;padding:2px}
+.z-badge.v{writing-mode:vertical-rl;letter-spacing:.04em}
+.z-badge.pg{background:var(--z-coral)}.z-badge.pr{background:var(--z-olive)}.z-badge.ch{background:var(--z-leaf)}.z-badge.kl{background:var(--z-plum)}.z-badge.sh{background:var(--z-sky)}
+.z-torn{display:inline-block;background:#fff;padding:6px 16px 9px;box-shadow:0 2px 8px rgb(0 0 0 / .14);clip-path:polygon(0 8%,6% 0,14% 6%,24% 1%,35% 7%,47% 0,58% 6%,70% 1%,82% 7%,92% 0,100% 6%,98% 50%,100% 94%,90% 100%,78% 94%,66% 100%,54% 95%,42% 100%,30% 94%,18% 100%,8% 95%,0 100%,2% 50%)}
+.z-torn small{display:block;font:700 13px var(--f-en);color:var(--muted);letter-spacing:.04em}
+.z-torn b{font:700 34px/1 var(--f-en2);letter-spacing:.05em;color:var(--ink)}
+.z-hand{font:400 15px/1.4 var(--f-hand);color:#6b5f57}
+.z-meter{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.z-meter span{font:400 12.5px var(--f-head);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:1px 11px;white-space:nowrap}
+.z-meter b{font:700 19px var(--f-en);color:var(--z-coral);margin-left:3px}
+.z-flower{position:relative;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;color:var(--z-yel)}
+.z-flower svg{position:absolute;inset:0;width:100%;height:100%}
+.z-flower span{position:relative;font:700 26px var(--f-en2);color:#fff}
+.z-dots span{display:inline-flex;align-items:center;justify-content:center;width:1.45em;height:1.45em;border-radius:50%;background:var(--z-coral);color:#fff;margin-right:2px}
+.z-dots span:nth-child(2n){background:#F29D93;transform:translateY(-3px)}
+.z-wavy{color:var(--z-coral);text-decoration:underline wavy var(--z-yel) 2px;text-underline-offset:7px;text-decoration-skip-ink:none}
+
+/* ---------- 日程：表紙 ---------- */
+.zc{position:relative;margin:-14px -16px 0;height:470px;overflow:hidden}
+@media (min-width:900px){.zc{margin:0;border-radius:24px}}
+.zc-ph1{position:absolute;right:0;top:0;width:52%;height:300px;object-fit:cover;border-bottom-left-radius:120px 60px}
+.zc-vt{position:absolute;left:16px;top:22px;writing-mode:vertical-rl;font:400 clamp(34px,10vw,42px)/1.2 var(--f-head);letter-spacing:.04em;height:285px;isolation:isolate;margin:0}
+.zc-vt em{font-style:normal;color:var(--z-coral)}
+.zc-vt .tcy{text-combine-upright:all}
+.zc-vt .big{font-size:1.4em;position:relative;display:inline-block}
+.zc-vt .big::before{content:"";position:absolute;inset:-2px -6px;background:var(--z-yel);opacity:.55;border-radius:50%;z-index:-1}
+.zc-bub{position:absolute;right:16px;top:16px;display:flex;flex-direction:column;gap:2px;transform:rotate(6deg);z-index:2}
+.zc-bub span{width:31px;height:31px;border-radius:50%;background:#F7B6B0;color:#fff;font:400 16px/31px var(--f-head);text-align:center;box-shadow:0 2px 4px rgb(0 0 0 / .2)}
+.zc-bub span:nth-child(2n){background:var(--z-coral);margin-left:-8px}
+.zc-badges{position:absolute;right:10px;top:306px;display:flex;gap:4px}
+.zc-ph2{position:absolute;left:14px;top:302px;width:150px;height:150px;object-fit:cover;border-radius:50%;border:5px solid #fff;box-shadow:0 4px 10px rgb(0 0 0 / .15)}
+.zc-ph3{position:absolute;right:12px;top:364px;width:128px;height:92px;object-fit:cover;border:6px solid #fff;box-shadow:0 3px 8px rgb(0 0 0 / .18);transform:rotate(4deg)}
+.zc-tape{position:absolute;right:50px;top:356px;width:56px;height:18px;background:rgb(246 185 59 / .78);transform:rotate(-6deg)}
+.zc-hand{position:absolute;left:168px;top:392px;width:118px;font-size:14px}
+.zc-lead{margin:12px 0 0}
+.zc-lead b{font:400 16px var(--f-head);color:var(--z-coral)}
+.zc-lead p{font-size:.86rem;line-height:1.9;color:#5a4f48;margin:4px 0 0}
+.zt{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.zt-card{background:var(--surface2);border-radius:16px;padding:10px 14px}
+.zt-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.zt-dir{font:400 13px var(--f-head);color:var(--z-coral)}
+.zt-route{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 2px;font:700 15px var(--f-maru)}
+.zt-route .ic{width:18px;height:18px;color:var(--z-coral)}
+.zt-ok{font:700 11px var(--f-maru);color:#fff;background:var(--z-leaf);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.zt-ok.no{background:var(--z-yel)}
+.zt-card details summary{font:700 12px var(--f-maru);color:var(--muted);cursor:pointer;list-style:none;margin-top:4px}
+.zt-card details summary::-webkit-details-marker{display:none}
+.zt-card details p{font-size:.82rem;margin:4px 0 0}
+/* ---------- 日程：日付の選択 ---------- */
+.daypill{border:2px solid var(--line);border-radius:999px;width:58px;padding:7px 0;background:#fff}
+.daypill strong{font-family:var(--f-en);font-size:1.35rem;line-height:1}
+.daypill small{font-family:var(--f-maru);font-weight:700}
+.daypill.on{background:var(--z-coral);border-color:var(--z-coral);color:#fff}
+.daypill.today{box-shadow:0 0 0 3px var(--z-yel)}
+/* ---------- 日程：1日のページ ---------- */
+.zd{margin:4px -16px 0}
+@media (min-width:900px){.zd{margin:4px 0 0}}
+.zd-hero{position:relative;height:270px;background:var(--z-peach);overflow:hidden}
+.zd-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:polygon(0 0,100% 0,100% 84%,88% 88%,75% 84%,62% 89%,50% 86%,37% 91%,25% 86%,12% 90%,0 86%)}
+.zd-hero .z-torn{position:absolute;left:14px;top:14px;transform:rotate(-4deg)}
+.zd-hero .z-flower{position:absolute;right:14px;top:14px}
+.zd-head{background:var(--z-peach);padding:4px 18px 16px;border-radius:0 0 28px 28px;position:relative}
+.zd-date{display:flex;align-items:center;gap:8px}
+.zd-date b{font:700 26px var(--f-en)}
+.zd-hand{position:absolute;right:16px;top:0;text-align:right;max-width:130px}
+.zd-head h2{font-size:1.55rem;line-height:1.45;margin:6px 0 4px}
+.zd-area{font-size:.8rem;color:#6b5f57}
+.zd-stay{display:inline-flex;gap:6px;align-items:center;background:#fff;border-radius:999px;padding:3px 12px 3px 4px;font:700 12.5px var(--f-maru);max-width:100%}
+.zd-stay i{font-style:normal;flex:none;background:var(--z-plum);color:#fff;border-radius:999px;padding:1px 8px;font-size:10.5px}
+.zd-tl{list-style:none;margin:14px 0 0;padding:0 18px}
+@media (min-width:900px){.zd-tl{padding:0 4px}}
+.zd-ev{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;margin-bottom:12px}
+.zd-t{font:700 22px/1 var(--f-en);color:var(--z-coral);text-align:right;padding-top:2px}
+.zd-ev.move .zd-t,.zd-ev.fly .zd-t{color:#4a8fbf}
+.zd-ev.stay .zd-t{color:var(--z-plum)}
+.zd-ev.eat .zd-t{color:var(--hi)}
+.zd-c{border-left:2px dotted #e2c3b0;padding-left:12px;min-width:0}
+.zd-k{display:inline-block;font:700 10.5px var(--f-maru);border-radius:4px;padding:0 6px;margin-bottom:2px;background:var(--accent-soft);color:var(--z-coral)}
+.zd-ev.move .zd-k,.zd-ev.fly .zd-k{background:#E5F1FA;color:#3d7fae}
+.zd-ev.eat .zd-k{background:var(--hi-soft);color:#b8740a}
+.zd-ev.stay .zd-k{background:#EEE6F6;color:var(--z-plum)}
+.zd-c p{margin:0;font-size:.9rem;line-height:1.65}
+.zd-c .linkbtn{color:var(--z-coral)}
+.zd-memo{margin:4px 18px 0;background:var(--surface2);border-radius:18px;padding:10px 14px}
+@media (min-width:900px){.zd-memo{margin:4px 0 0}}
+.zd-memo b{font:400 18px var(--f-hand);color:var(--z-coral)}
+.zd-memo p{margin:2px 0 0;font-size:.86rem;line-height:1.7}
+
+/* ---------- スポット ---------- */
+.mz-cover h2,.mz-opener h2,.mz-over h3,.mz-item-t strong,.mz-lead,.mz-ph.noimg b,.ht-h,.ht-card h3{font-family:var(--f-head);font-weight:400}
+.zs-head{margin:-14px -16px 0;background:var(--z-mint);padding:16px 16px 14px;position:relative}
+@media (min-width:900px){.zs-head{margin:0;border-radius:24px}}
+.zs-head h2{font-size:1.6rem;line-height:1.5;margin:10px 0 2px}
+.zs-ph{position:relative;margin:16px 0 0}
+.zs-ph .mz-ph{height:220px;border-radius:60% 40% 50% 50% / 30% 30% 20% 20%}
+.zs-ph .z-flower{position:absolute;left:-6px;top:-12px;color:var(--z-coral)}
+.zs-ph .z-hand{position:absolute;right:2px;top:-30px;background:var(--bg);padding:2px 8px;border-radius:10px;text-align:right}
+.zs-ph figcaption{margin-top:6px}
+.zs-ph figcaption strong{font:400 1.15rem var(--f-head)}
+.mz-opener{border-radius:28px}
+.mz-opener h2{font-size:2rem}
+.mz-no,.mz-kicker{font-family:var(--f-en);font-size:1rem;letter-spacing:.02em}
+.mz-item{border-radius:18px}
+.mz-item .mz-ph{border-radius:50% 50% 46% 54% / 40% 44% 56% 60%}
+.mz-feature{border-radius:22px}
+.mz-jp{border-left-color:var(--z-coral);background:var(--accent-soft)}
+.mz-jp strong{color:var(--z-coral);font-family:var(--f-hand);font-size:1rem}
+.mz-cat.c-rare{background:var(--z-coral)} .mz-cat.c-exp{background:var(--z-leaf);color:#fff}
+.ht-h{border-bottom:3px dotted var(--z-coral)}
+
 </style>
 </head>
 <body>
@@ -492,7 +664,7 @@ const FILES = [
   "modules/itinerary.js", "modules/map.js", "modules/spots.js", "modules/transit.js", "modules/split.js",
   "modules/packing.js", "modules/guide.js", "modules/hotels.js",
 ];
-const V = "202611281600";
+const V = "202611281700";
 async function boot(pass) {
   for (const f of FILES) {
     await new Promise((ok) => {
