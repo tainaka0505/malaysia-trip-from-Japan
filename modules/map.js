@@ -9,7 +9,7 @@
   const REGIONS = {
     // bounds：地図データがある範囲。これより外にはスクロール・ズームアウトできない
     kl: { name: "KL", full: "クアラルンプール", center: [101.703, 3.148], zoom: 14.2, bounds: [[101.648, 3.064], [101.752, 3.250]], area: [[101.60, 3.03], [101.80, 3.29]] },
-    pg: { name: "ペナン", full: "ペナン", center: [100.335, 5.415], zoom: 14.6, bounds: [[100.173, 5.222], [100.393, 5.495]], area: [[100.15, 5.20], [100.42, 5.52]] },
+    pg: { name: "ペナン", full: "ペナン", center: [100.335, 5.415], zoom: 14.6, bounds: [[100.173, 5.222], [100.393, 5.501]], area: [[100.15, 5.20], [100.42, 5.52]] },
     ip: { name: "イポー", full: "イポー", center: [101.081, 4.598], zoom: 14.8, bounds: [[101.055, 4.553], [101.130, 4.657]], area: [[101.00, 4.52], [101.17, 4.70]] },
   };
   const WORLD = [[98.5, 0.5], [105.5, 7.8]]; // 全体図で動かせる範囲（マレー半島とその周り）
@@ -197,7 +197,7 @@
     render(el, ctx) {
       const { h, icon, toast, sheet, store, onLeave, param } = ctx;
       if (!window.maplibregl) { el.append(h("p", { class: "empty" }, "地図の部品を読み込めませんでした。通信できる所でもう一度開いてください。")); return; }
-      const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+      const dark = false; // 地図は端末がダークモードでも明るい（白ベースの）表示にする
       const wrap = h("div", { class: "mapwrap" });
       const mapEl = h("div", { id: "map", class: "map" });
       const searchInput = h("input", { id: "map-q", class: "map-search", type: "search", placeholder: "行き先を検索（駅、モール、スポット…）", autocomplete: "off" });
