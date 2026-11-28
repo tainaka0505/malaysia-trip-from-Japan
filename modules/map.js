@@ -632,7 +632,7 @@
         close = sheet("オフライン用に保存", h("div", { class: "form" }, label, h("div", { class: "bar" }, bar), h("p", { class: "small muted" }, "Wi-Fiにつながっている時に行ってください（KL・ペナン・イポーで約30MB）。途中で閉じても、保存できた分は残ります。")));
         try {
           const list = await fetch(BASE + "assets.json", { cache: "no-store" }).then((r) => r.json());
-          const cache = await caches.open("mt-data-202611282000"); // sw.js の DATA と同じ名前
+          const cache = await caches.open("mt-data-202611282100"); // sw.js の DATA と同じ名前
           let n = 0;
           const queue = list.slice();
           async function worker() {

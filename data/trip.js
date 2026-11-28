@@ -89,6 +89,7 @@ App.data.trip = {
         { time: "18:15", type: "stay", text: "【電車かGrab】KLのホテルにチェックイン（2泊）" },
         { time: "19:30", type: "see", text: "ペトロナス・ツインタワーの夜景とKLCC公園の噴水ショー", spot: "klcc" },
         { time: "21:00", type: "eat", text: "ジャラン・アロー屋台街で晩ごはん", spot: "jalanalor" },
+        { time: "22:00", type: "eat", text: "シメに果物屋台でカットフルーツ（パパイヤ・パイン・グァバなど）", spot: "fruitkl" },
       ],
       notes: "洞窟は濡れて泥だらけになる。汚れてもいい服と靴、着替え、タオルを。乗り遅れたら ETS EP9133 バトゥ・ガジャ 18:00 → KLセントラル 20:10 がある。",
     },

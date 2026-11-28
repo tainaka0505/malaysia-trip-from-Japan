@@ -259,5 +259,65 @@ App.data.spotPhotos = {
 "lujiazui": {
 "f": "img/spots/lujiazui.jpg",
 "c": "DvTor8303 / CC0 / Wikimedia Commons（Pudong Skyline from The Bund 20260417.jpg）"
+},
+"tianzifang": {
+"f": "img/spots/tianzifang.jpg",
+"c": "そらみみ / CC BY-SA 4.0 / Wikimedia Commons（Passage in Tianzifang Area.jpg）"
+},
+"xintiandi": {
+"f": "img/spots/xintiandi.jpg",
+"c": "Can Pac Swire from Toronto, Canada / CC BY-SA 2.0 / Wikimedia Commons（Xintiandi Area (6042357841).jpg）"
+},
+"wukang": {
+"f": "img/spots/wukang.jpg",
+"c": "N509FZ / CC BY-SA 4.0 / Wikimedia Commons（Wukang Mansion (20191114161507).jpg）"
+},
+"pearl": {
+"f": "img/spots/pearl.jpg",
+"c": "Ermell / CC BY-SA 4.0 / Wikimedia Commons（Shanghai Oriental Pearl Tower-20150516-RM-123453.jpg）"
+},
+"shmuseum": {
+"f": "img/spots/shmuseum.jpg",
+"c": "Gary Todd / CC0 / Wikimedia Commons（2010 Shanghai Museum.jpg）"
+},
+"jingan": {
+"f": "img/spots/jingan.jpg",
+"c": "kallerna / CC BY-SA 4.0 / Wikimedia Commons（Jing'an Temple Shanghai 11.jpg）"
+},
+"shferry": {
+"f": "img/spots/shferry.jpg",
+"c": "Balon Greyjoy / CC0 / Wikimedia Commons（20191112 Lujiazui skyline ferry-3.jpg）"
+},
+"masjidjamek": {
+"f": "img/spots/masjidjamek.jpg",
+"c": "Shesmax / CC BY-SA 4.0 / Wikimedia Commons（Kuala Lumpur. Jamek Mosque. 2019-12-13 20-00-12.jpg）"
+},
+"birdpark": {
+"f": "img/spots/birdpark.jpg",
+"c": "shankar s. from Dubai, united arab emirates / CC BY 2.0 / Wikimedia Commons（World's largest covered aviary (7856555628).jpg）"
+},
+"islamicarts": {
+"f": "img/spots/islamicarts.jpg",
+"c": "Chainwit. / CC BY 4.0 / Wikimedia Commons（Domes in the Islamic Arts Museum Malaysia (2022) 04.jpg）"
+},
+"littleindia": {
+"f": "img/spots/littleindia.jpg",
+"c": "Bahnfrend / CC BY-SA 4.0 / Wikimedia Commons（Little India Fountain, Brickfields, Kuala Lumpur, 2023 (01).jpg）"
+},
+"saloma": {
+"f": "img/spots/saloma.jpg",
+"c": "Renek78 / CC BY-SA 4.0 / Wikimedia Commons（Saloma Link Bridge 04.jpg）"
+},
+"aquaria": {
+"f": "img/spots/aquaria.jpg",
+"c": "Phalinn Ooi from Kuala Lumpur, Malaysia / CC BY 2.0 / Wikimedia Commons（Underwater tunnel in Aquaria KLCC.jpg）"
+},
+"perdana": {
+"f": "img/spots/perdana.jpg",
+"c": "Renek78 / CC0 / Wikimedia Commons（Perdana Botanical Gardens in 2023 02.jpg）"
+},
+"fruitkl": {
+"f": "img/spots/fruitkl.jpg",
+"c": "McKay Savage from London, UK / CC BY 2.0 / Wikimedia Commons（Yummy fruit stall (5087567818).jpg）"
 }
 };
