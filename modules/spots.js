@@ -116,6 +116,7 @@ App.register({
         map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: "© OpenStreetMap contributors" }), "bottom-right");
         maps.push(map);
         map.on("load", () => {
+          const at = mapEl.querySelector(".maplibregl-ctrl-attrib"); if (at) at.classList.remove("maplibregl-compact-show"); // 出典は小さくたたむ
           if (route.length > 1) {
             map.addSource("zr", { type: "geojson", data: { type: "Feature", geometry: { type: "LineString", coordinates: route.map((x) => [x.s.ll[1], x.s.ll[0]]) } } });
             map.addLayer({ id: "zr-halo", type: "line", source: "zr", paint: { "line-color": "#fff", "line-width": 6, "line-opacity": 0.8 } });
