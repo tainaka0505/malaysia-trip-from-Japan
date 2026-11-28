@@ -618,7 +618,7 @@ App.data.spots = [
     desc: "浦東空港と地下鉄2号線の龍陽路駅を結ぶ、約30kmの磁気浮上式リニア。最高時速は300km前後（時間帯で変わる）。",
     stay: "片道 約8分", hours: "空港発 7:02〜21:42、龍陽路発 6:45〜21:40（目安）", price: "片道 50元（VIP席 100元）", access: "浦東空港の到着ロビーから連絡通路で駅へ。市内側は龍陽路駅で地下鉄2号線に乗り換え",
     tips: ["6:00に着いて入国を済ませると、空港発の始発（7時ごろ）にちょうどいい", "スーツケースもそのまま乗れる", "帰りは龍陽路駅から。空港には出発2.5時間前に着くように"],
-    foods: [], q: "Shanghai Maglev Pudong Airport", ll: [31.1505, 121.8013],
+    foods: [], q: "Longyang Road Maglev Station", ll: [31.2035, 121.5570],
   },
   {
     id: "yuyuanbazaar", area: "shanghai", cat: ["food", "view"], name: "豫園商城と湖心亭", en: "Yuyuan Bazaar & Huxinting Teahouse",

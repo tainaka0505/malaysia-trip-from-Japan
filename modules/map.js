@@ -11,6 +11,8 @@
     kl: { name: "KL", full: "クアラルンプール", center: [101.703, 3.148], zoom: 14.2, bounds: [[101.648, 3.064], [101.752, 3.250]], area: [[101.60, 3.03], [101.80, 3.29]] },
     pg: { name: "ペナン", full: "ペナン", center: [100.335, 5.415], zoom: 14.6, bounds: [[100.173, 5.222], [100.453, 5.55]], area: [[100.15, 5.20], [100.47, 5.57]] },
     ip: { name: "イポー", full: "イポー", center: [101.081, 4.598], zoom: 14.8, bounds: [[101.055, 4.553], [101.130, 4.657]], area: [[101.00, 4.52], [101.17, 4.70]] },
+    // 上海（帰りの乗り継ぎ）。マレーシアとは離れているので、動かせる範囲（world）を別に持つ
+    sh: { name: "上海", full: "上海", center: [121.488, 31.233], zoom: 14.6, bounds: [[121.43, 31.19], [121.535, 31.255]], area: [[121.40, 31.17], [121.56, 31.27]], world: [[120.8, 30.6], [122.2, 31.75]] },
   };
   const WORLD = [[98.5, 0.5], [105.5, 7.8]]; // 全体図で動かせる範囲（マレー半島とその周り）
   const inRegion = (id, lng, lat) => { const b = REGIONS[id].area; return lng > b[0][0] && lng < b[1][0] && lat > b[0][1] && lat < b[1][1]; };
@@ -195,6 +197,7 @@
   // ほかの画面（スポットの地図など）でも同じ地図の見た目を使えるように
   App.mapStyle = () => style(false);
   App.mapWorld = WORLD;
+  App.mapWorlds = [WORLD].concat(Object.values(REGIONS).filter((r) => r.world).map((r) => r.world));
 
   App.register({
     id: "map", title: "地図・ルート", short: "地図", icon: "map", order: 15, nav: "main", full: true,
@@ -218,7 +221,7 @@
 
       const map = new maplibregl.Map({
         container: mapEl, style: style(dark), center: REGIONS[region].center, zoom: REGIONS[region].zoom, minZoom: 5, maxZoom: 19.5, renderWorldCopies: false,
-        maxBounds: WORLD, attributionControl: false, localIdeographFontFamily: "'Hiragino Sans','Noto Sans JP',sans-serif", dragRotate: true, pitchWithRotate: false,
+        maxBounds: REGIONS[region].world || WORLD, attributionControl: false, localIdeographFontFamily: "'Hiragino Sans','Noto Sans JP',sans-serif", dragRotate: true, pitchWithRotate: false,
       });
       map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: "© OpenStreetMap contributors / GTFS: data.gov.my" }), "bottom-left");
       map.touchZoomRotate.enableRotation();
@@ -254,7 +257,9 @@
         region = id;
         try { localStorage.setItem("mt:map-region", id); } catch (e) {}
         drawRegionBar();
-        if (move) map.flyTo({ center: REGIONS[id].center, zoom: REGIONS[id].zoom, duration: 900 });
+        const wb = REGIONS[id].world || WORLD;
+        if (JSON.stringify(map.getMaxBounds() && map.getMaxBounds().toArray()) !== JSON.stringify(wb)) { map.setMaxBounds(null); map.jumpTo({ center: REGIONS[id].center, zoom: REGIONS[id].zoom }); map.setMaxBounds(wb); }
+        else if (move) map.flyTo({ center: REGIONS[id].center, zoom: REGIONS[id].zoom, duration: 900 });
         if (changed) {
           to = null; from = null; routes = []; toMarker.remove(); fromMarker.remove();
           if (map.getSource("route")) map.getSource("route").setData({ type: "FeatureCollection", features: [] });
@@ -342,7 +347,7 @@
         h("p", null, h("span", { class: "lg dot", style: { borderColor: "#D9480F" } }), "駅の出入口（ズームすると番号）"),
         h("p", null, h("span", { class: "lg dot", style: { background: "#2563EB" } }), "トイレ　", h("span", { class: "lg dot", style: { background: "#7C3AED" } }), "エレベーター"),
         h("p", { class: "small muted" }, "長押し（PCは右クリック）で、その地点を出発地・目的地・保存地点にできます。"),
-        h("p", { class: "small muted" }, "地図データ：© OpenStreetMap contributors（2026年10月取得）。路線データ：Rapid KL・Rapid Penang・BAS.MY Ipoh（data.gov.my）。KTMコミューター、GoKL、ペナンのフェリーとケーブル鉄道の時刻は目安です。"),
+        h("p", { class: "small muted" }, "地図データ：© OpenStreetMap contributors（2026年10〜11月取得。ペナン・上海は11月）。路線データ：Rapid KL・Rapid Penang・BAS.MY Ipoh（data.gov.my）。KTMコミューター、GoKL、ペナンのフェリーとケーブル鉄道の時刻は目安です。"),
         h("div", { class: "row gap" }, h("button", { class: "btn", onclick: offlineSave }, icon("download"), "オフライン用に地図を全部保存"))
       ));
 
@@ -627,7 +632,7 @@
         close = sheet("オフライン用に保存", h("div", { class: "form" }, label, h("div", { class: "bar" }, bar), h("p", { class: "small muted" }, "Wi-Fiにつながっている時に行ってください（KL・ペナン・イポーで約30MB）。途中で閉じても、保存できた分は残ります。")));
         try {
           const list = await fetch(BASE + "assets.json", { cache: "no-store" }).then((r) => r.json());
-          const cache = await caches.open("mt-data-202611281930"); // sw.js の DATA と同じ名前
+          const cache = await caches.open("mt-data-202611282000"); // sw.js の DATA と同じ名前
           let n = 0;
           const queue = list.slice();
           async function worker() {

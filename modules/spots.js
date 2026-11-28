@@ -13,7 +13,7 @@ App.register({
     if (area !== "all" && !areas.some((a) => a.id === area)) area = "all";
 
     // アプリの地図に入っている範囲（ここに入るスポットは「アプリの地図で見る」が出る）
-    const MAPBOX = [["kl", 101.655, 3.07, 101.745, 3.185], ["kl", 101.672, 3.222, 101.692, 3.247], ["pg", 100.245, 5.385, 100.372, 5.485], ["pg", 100.222, 5.335, 100.245, 5.362], ["ip", 101.06, 4.558, 101.125, 4.652]];
+    const MAPBOX = [["kl", 101.655, 3.07, 101.745, 3.185], ["kl", 101.672, 3.222, 101.692, 3.247], ["pg", 100.245, 5.385, 100.372, 5.485], ["pg", 100.222, 5.335, 100.245, 5.362], ["ip", 101.06, 4.558, 101.125, 4.652], ["pg", 100.17, 5.22, 100.45, 5.55], ["sh", 121.43, 31.19, 121.535, 31.255]];
     const mapRegion = (s) => { if (!s.ll) return null; const [la, lo] = s.ll; const b = MAPBOX.find(([, x0, y0, x1, y1]) => lo >= x0 && lo <= x1 && la >= y0 && la <= y1); return b ? b[0] : null; };
 
     const tagChips = (t) => (t || "").split(" ").filter(Boolean).map((k) => h("span", { class: "tag t-" + k }, tags[k] || k));
@@ -96,7 +96,7 @@ App.register({
     // 番号つきの地図（アプリに入っているオフライン地図を使う。マレーシアの範囲だけ）
     const maps = [];
     onLeave(() => { maps.forEach((m) => m.remove()); maps.length = 0; });
-    const inWorld = (ll) => { const W = App.mapWorld; return W && ll[1] >= W[0][0] && ll[1] <= W[1][0] && ll[0] >= W[0][1] && ll[0] <= W[1][1]; };
+    const inWorld = (ll) => (App.mapWorlds || []).some((W) => ll[1] >= W[0][0] && ll[1] <= W[1][0] && ll[0] >= W[0][1] && ll[0] <= W[1][1]);
     function routeMap(list, col) {
       const pts = list.filter((x) => x.s.ll);
       if (pts.length < 2 || !window.maplibregl || !App.mapStyle || !pts.every((x) => inWorld(x.s.ll))) return null;
@@ -110,7 +110,12 @@ App.register({
       const io = new IntersectionObserver((ents) => {
         if (!ents.some((e) => e.isIntersecting)) return;
         io.disconnect();
-        const b = pts.reduce((bb, x) => bb.extend([x.s.ll[1], x.s.ll[0]]), new maplibregl.LngLatBounds([pts[0].s.ll[1], pts[0].s.ll[0]], [pts[0].s.ll[1], pts[0].s.ll[0]]));
+        // 地図の範囲：ほかから極端に離れた点（空港など）は範囲に入れない
+        const med = (a) => a.slice().sort((p, q) => p - q)[Math.floor(a.length / 2)];
+        const cla = med(pts.map((x) => x.s.ll[0])), clo = med(pts.map((x) => x.s.ll[1]));
+        const dist = pts.map((x) => Math.hypot(x.s.ll[0] - cla, x.s.ll[1] - clo)), md = med(dist) || 0.01;
+        const core = pts.filter((x, i) => dist[i] <= Math.max(md * 4, 0.02));
+        const b = core.reduce((bb, x) => bb.extend([x.s.ll[1], x.s.ll[0]]), new maplibregl.LngLatBounds([core[0].s.ll[1], core[0].s.ll[0]], [core[0].s.ll[1], core[0].s.ll[0]]));
         const st = App.mapStyle(); st.layers = st.layers.filter((l) => !/area/.test(l.id)); // 地図データの範囲の点線は出さない
         const map = new maplibregl.Map({ container: mapEl, style: st, bounds: b, fitBoundsOptions: { padding: { top: 36, bottom: 30, left: 30, right: 30 }, maxZoom: 15 }, interactive: false, attributionControl: false, localIdeographFontFamily: "'Hiragino Sans','Noto Sans JP',sans-serif" });
         map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: "© OpenStreetMap contributors" }), "bottom-right");
