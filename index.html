@@ -635,8 +635,11 @@ input.mono,.input.mono{font-family:var(--f-body);font-size:16px}
 .zs-big-title{position:absolute;left:16px;bottom:40px;z-index:1;margin:0;font-size:2.6rem;line-height:1.1;color:#fff;text-shadow:3px 3px 0 var(--ac),0 2px 12px rgb(0 0 0 / .35);transform:rotate(-2deg)}
 .zs-hlead{margin:2px 18px 0;font:400 17px/1.5 var(--f-hand);color:var(--ink)}
 .zs-hlead small{font:700 12px var(--f-maru);color:var(--ac)}
-.zs-map{margin:4px 8px 0;position:relative}
-.zs-map-svg{display:block;width:100%;height:auto}
+.zs-map{margin:8px 12px 0;position:relative}
+.zs-map-gl{height:300px;border-radius:26px;overflow:hidden;border:4px solid #fff;box-shadow:0 4px 14px rgb(80 50 30 / .12);background:#eef3f5}
+.zs-gpin{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--ac);background:#fff;color:var(--ac);font:700 13px/1 var(--f-maru);display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 2px 5px rgb(0 0 0 / .25);cursor:pointer}
+.zs-gpin.in{background:var(--ac);color:#fff;border-color:#fff;width:30px;height:30px;font-size:14px}
+.zs-start{font:700 18px var(--f-en);color:var(--ac);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;pointer-events:none}
 .zs-pin{cursor:pointer}
 .zs-pn{font:700 13px var(--f-maru)}
 .zs-pl{cursor:pointer;font:400 11.5px var(--f-head);fill:#3A3330;paint-order:stroke;stroke:#fff;stroke-width:3px}
@@ -733,7 +736,7 @@ const FILES = [
   "modules/itinerary.js", "modules/map.js", "modules/spots.js", "modules/transit.js", "modules/split.js",
   "modules/packing.js", "modules/guide.js", "modules/hotels.js",
 ];
-const V = "202611281830";
+const V = "202611281900";
 async function boot(pass) {
   for (const f of FILES) {
     await new Promise((ok) => {

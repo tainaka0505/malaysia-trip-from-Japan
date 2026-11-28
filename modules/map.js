@@ -192,6 +192,10 @@
   }
 
   /* ---------- モジュール ---------- */
+  // ほかの画面（スポットの地図など）でも同じ地図の見た目を使えるように
+  App.mapStyle = () => style(false);
+  App.mapWorld = WORLD;
+
   App.register({
     id: "map", title: "地図・ルート", short: "地図", icon: "map", order: 15, nav: "main", full: true,
     render(el, ctx) {

@@ -2,7 +2,7 @@
    データは data/spots.js、写真は img/spots/<id>.jpg（クレジットは data/spot_photos.js に build で自動生成） */
 App.register({
   id: "spots", title: "スポット", short: "スポット", icon: "star", order: 25, nav: "main", wide: true, desc: "体験・絶景・食べ歩きの特集",
-  render(el, { h, sheet, icon, param, go }) {
+  render(el, { h, sheet, icon, param, go, onLeave }) {
     const D = App.data, spots = D.spots, areas = D.areas, tags = D.foodTags, cats = D.spotCats;
     const photos = D.spotPhotos || {};
     const catName = Object.fromEntries(cats.map((c) => [c.id, c.name]));
@@ -93,57 +93,44 @@ App.register({
         h("strong", null, short(s.name)),
         h("span", null, cut(s.lead || s.desc, 22)));
 
-    // 番号つきのルート地図（実際の位置関係を保ちつつ、点が重ならないように間隔をならした絵地図）
+    // 番号つきの地図（アプリに入っているオフライン地図を使う。マレーシアの範囲だけ）
+    const maps = [];
+    onLeave(() => { maps.forEach((m) => m.remove()); maps.length = 0; });
+    const inWorld = (ll) => { const W = App.mapWorld; return W && ll[1] >= W[0][0] && ll[1] <= W[1][0] && ll[0] >= W[0][1] && ll[0] <= W[1][1]; };
     function routeMap(list, col) {
       const pts = list.filter((x) => x.s.ll);
-      if (pts.length < 2) return null;
-      const W = 340, H = 250, P = 34, n = pts.length;
-      const norm = (vals) => { const lo = Math.min(...vals), hi = Math.max(...vals); return vals.map((v) => (hi > lo ? (v - lo) / (hi - lo) : 0.5)); };
-      const rank = (vals) => { const idx = vals.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]); const r = new Array(vals.length); idx.forEach(([, i], k) => (r[i] = vals.length > 1 ? k / (vals.length - 1) : 0.5)); return r; };
-      const lon = pts.map((x) => x.s.ll[1]), lat = pts.map((x) => -x.s.ll[0]);
-      const gx = norm(lon), gy = norm(lat), rx = rank(lon), ry = rank(lat);
-      pts.forEach((x, i) => { x.p = [P + (0.65 * rx[i] + 0.35 * gx[i]) * (W - 2 * P), P + 6 + (0.65 * ry[i] + 0.35 * gy[i]) * (H - 2 * P - 12)]; });
-      // 重なりをほどく
-      for (let it = 0; it < 60; it++) for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
-        const a = pts[i].p, b = pts[j].p, dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 0.1;
-        if (d < 34) { const m = (34 - d) / 2, ux = dx / d, uy = dy / d; a[0] -= ux * m; a[1] -= uy * m; b[0] += ux * m; b[1] += uy * m; }
-      }
-      pts.forEach((x) => { x.p[0] = Math.max(16, Math.min(W - 16, x.p[0])); x.p[1] = Math.max(22, Math.min(H - 16, x.p[1])); });
+      if (pts.length < 2 || !window.maplibregl || !App.mapStyle || !pts.every((x) => inWorld(x.s.ll))) return null;
       const route = pts.filter((x) => ORDER[x.s.id]).sort((a, b) => ORDER[a.s.id].k - ORDER[b.s.id].k);
-      const f = (v) => v.toFixed(1);
-      let svg = '<svg viewBox="0 0 ' + W + " " + H + '" class="zs-map-svg" aria-hidden="true">';
-      svg += '<defs><pattern id="zdots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="rgba(58,51,48,.13)"/></pattern></defs>';
-      // エリアのかたまり（点を太い線でつないだ、ふんわりした陸っぽい形）
-      const hull = (() => { const q = pts.map((x) => x.p).sort((a, b) => a[0] - b[0] || a[1] - b[1]); if (q.length < 3) return q; const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); const lo = [], up = []; for (const p of q) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); } for (const p of q.slice().reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); } return lo.slice(0, -1).concat(up.slice(0, -1)); })();
-      svg += '<polygon points="' + hull.map((p) => f(p[0]) + "," + f(p[1])).join(" ") + '" fill="#fff" fill-opacity=".85" stroke="#fff" stroke-opacity=".85" stroke-width="54" stroke-linejoin="round"/>';
-      if (route.length > 1) {
-        svg += '<polyline points="' + route.map((x) => f(x.p[0]) + "," + f(x.p[1])).join(" ") + '" fill="none" stroke="' + col + '" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" stroke-linejoin="round"/>';
-        const [sx, sy] = route[0].p;
-        svg += '<text x="' + f(sx) + '" y="' + f(sy - 16) + '" text-anchor="middle" class="zs-sg">Start!</text>';
-      }
-      // 名前のラベル（ほかと重なるときは出さない）
-      const boxes = pts.map((x) => [x.p[0] - 13, x.p[1] - 13, x.p[0] + 13, x.p[1] + 13]);
-      const hit = (b) => boxes.some((c) => !(b[2] < c[0] || b[0] > c[2] || b[3] < c[1] || b[1] > c[3]));
-      pts.forEach((x) => {
-        const [px, py] = x.p, inR = !!ORDER[x.s.id];
-        svg += '<g class="zs-pin" data-id="' + x.s.id + '"><circle cx="' + f(px) + '" cy="' + f(py) + '" r="12" fill="' + (inR ? col : "#fff") + '" stroke="' + col + '" stroke-width="2.5"/>';
-        svg += '<text x="' + f(px) + '" y="' + f(py + 4.5) + '" text-anchor="middle" class="zs-pn" fill="' + (inR ? "#fff" : col) + '">' + x.no + "</text></g>";
-      });
-      pts.forEach((x) => {
-        const [px, py] = x.p, label = short(x.s.name).slice(0, 8), wpx = label.length * 11.5 + 4;
-        for (const [ax, anc] of [[px + 16, "start"], [px - 16, "end"]]) {
-          const b = anc === "start" ? [ax, py - 8, ax + wpx, py + 6] : [ax - wpx, py - 8, ax, py + 6];
-          if (b[0] < 4 || b[2] > W - 4 || hit(b)) continue;
-          boxes.push(b);
-          svg += '<text x="' + f(ax) + '" y="' + f(py + 4) + '" text-anchor="' + anc + '" class="zs-pl" data-id="' + x.s.id + '">' + label + "</text>";
-          break;
-        }
-      });
-      svg += "</svg>";
-      const box = h("div", { class: "zs-map", html: svg });
-      box.addEventListener("click", (e) => { const g = e.target.closest(".zs-pin,.zs-pl"); if (g) { const s = spots.find((y) => y.id === g.dataset.id); if (s) detail(s); } });
-      box.append(h("p", { class: "zs-idx" }, list.map((x) => h("button", { class: ORDER[x.s.id] ? "in" : "", onclick: () => detail(x.s) }, h("b", null, x.no), short(x.s.name)))));
-      box.append(h("div", { class: "zs-map-leg" }, h("span", null, h("i", { style: { background: col } }), "旅程で行く"), h("span", null, h("i", { class: "o", style: { borderColor: col } }), "行けたら"), h("span", { class: "muted" }, "位置はだいたい。番号を押すと詳しく")));
+      const box = h("div", { class: "zs-map" });
+      const mapEl = h("div", { class: "zs-map-gl" });
+      box.append(mapEl,
+        h("p", { class: "zs-idx" }, list.map((x) => h("button", { class: ORDER[x.s.id] ? "in" : "", onclick: () => detail(x.s) }, h("b", null, x.no), short(x.s.name)))),
+        h("div", { class: "zs-map-leg" }, h("span", null, h("i", { style: { background: col } }), "旅程で行く（点線は行く順）"), h("span", null, h("i", { class: "o", style: { borderColor: col } }), "行けたら"), h("span", { class: "muted" }, "番号を押すと詳しく")));
+      // 画面に入ったときに地図を作る（重くならないように）
+      const io = new IntersectionObserver((ents) => {
+        if (!ents.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        const b = pts.reduce((bb, x) => bb.extend([x.s.ll[1], x.s.ll[0]]), new maplibregl.LngLatBounds([pts[0].s.ll[1], pts[0].s.ll[0]], [pts[0].s.ll[1], pts[0].s.ll[0]]));
+        const st = App.mapStyle(); st.layers = st.layers.filter((l) => !/area/.test(l.id)); // 地図データの範囲の点線は出さない
+        const map = new maplibregl.Map({ container: mapEl, style: st, bounds: b, fitBoundsOptions: { padding: { top: 36, bottom: 30, left: 30, right: 30 }, maxZoom: 15 }, interactive: false, attributionControl: false, localIdeographFontFamily: "'Hiragino Sans','Noto Sans JP',sans-serif" });
+        map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: "© OpenStreetMap contributors" }), "bottom-right");
+        maps.push(map);
+        map.on("load", () => {
+          if (route.length > 1) {
+            map.addSource("zr", { type: "geojson", data: { type: "Feature", geometry: { type: "LineString", coordinates: route.map((x) => [x.s.ll[1], x.s.ll[0]]) } } });
+            map.addLayer({ id: "zr-halo", type: "line", source: "zr", paint: { "line-color": "#fff", "line-width": 6, "line-opacity": 0.8 } });
+            map.addLayer({ id: "zr", type: "line", source: "zr", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": col, "line-width": 3, "line-dasharray": [0.2, 2.2] } });
+          }
+        });
+        // 番号のピン（後から置いたものが上に来るので、行けたら→旅程の順）
+        pts.slice().sort((a, b) => (ORDER[a.s.id] ? 1 : 0) - (ORDER[b.s.id] ? 1 : 0)).forEach((x) => {
+          const inR = !!ORDER[x.s.id];
+          const pin = h("button", { class: "zs-gpin" + (inR ? " in" : ""), style: "--ac:" + col, "aria-label": x.no + " " + x.s.name, onclick: (e) => { e.stopPropagation(); detail(x.s); } }, String(x.no));
+          new maplibregl.Marker({ element: pin, anchor: "center" }).setLngLat([x.s.ll[1], x.s.ll[0]]).addTo(map);
+        });
+        if (route.length) new maplibregl.Marker({ element: h("span", { class: "zs-start", style: "--ac:" + col }, "Start!"), anchor: "bottom", offset: [0, -14] }).setLngLat([route[0].s.ll[1], route[0].s.ll[0]]).addTo(map);
+      }, { rootMargin: "200px" });
+      io.observe(box);
       return box;
     }
 
