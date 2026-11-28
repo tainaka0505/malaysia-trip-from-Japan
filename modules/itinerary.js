@@ -14,7 +14,7 @@ App.register({
     const pic = (id, cls) => (img(id) ? h("img", { class: cls, src: img(id), alt: "", loading: "lazy" }) : null);
 
     // 地域ごとの色バッジ
-    const AREAS = [["ペナン", "pg", "ペナン"], ["タイピン", "pr", "ペラ"], ["イポー", "pr", "ペラ"], ["キャメロン", "ch", "高原"], ["KL", "kl", "KL"], ["クアラルンプール", "kl", "KL"], ["上海", "sh", "上海"]];
+    const AREAS = [["ペナン", "pg", "ペナン"], ["タイピン", "pr", "ペラ"], ["イポー", "pr", "ペラ"], ["KL", "kl", "KL"], ["クアラルンプール", "kl", "KL"], ["上海", "sh", "上海"]];
     const areaKey = (txt) => { for (const [k, c, l] of AREAS) if (txt.indexOf(k) >= 0) return { c, l }; return { c: "pg", l: txt.slice(0, 3) }; };
     const badge = (c, l) => h("span", { class: "z-badge " + c + (l.length >= 3 ? " v" : "") }, l);
     const FL = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><circle cx="50" cy="24" r="22"/><circle cx="76" cy="44" r="22"/><circle cx="66" cy="74" r="22"/><circle cx="34" cy="74" r="22"/><circle cx="24" cy="44" r="22"/><circle cx="50" cy="52" r="24"/></g></svg>';
@@ -30,8 +30,8 @@ App.register({
           h("span", { class: "tcy" }, String(nDays)), "日で", h("em", null, h("span", { class: "tcy" }, String(nCity)), "都市"), h("br"),
           "ぜんぶ回る", h("br"), "マレーシア", h("span", { class: "big" }, "旅")),
         h("div", { class: "zc-bub" }, ["全", "部", "の", "せ"].map((c) => h("span", null, c))),
-        h("div", { class: "zc-badges" }, badge("pg", "ペナン"), badge("pr", "ペラ"), badge("ch", "高原"), badge("kl", "KL")),
-        pic("habitat", "zc-ph2"), pic("mossy", "zc-ph3"), h("div", { class: "zc-tape" }),
+        h("div", { class: "zc-badges" }, badge("pg", "ペナン"), badge("pr", "ペラ"), badge("kl", "KL"), badge("sh", "上海")),
+        pic("habitat", "zc-ph2"), pic("batucaves", "zc-ph3"), h("div", { class: "zc-tape" }),
         h("div", { class: "z-hand zc-hand" }, "ジップラインも", h("br"), "夜の森も！")
       ),
       h("div", { class: "zc-lead" },
@@ -40,7 +40,7 @@ App.register({
           h("span", null, "都市", h("b", null, String(nCity))),
           h("span", null, "日数", h("b", null, String(nDays))),
           h("span", null, "フライト", h("b", null, String(trip.flights.reduce((n, f) => n + String(f.no || "").split("/").length, 0))), "本")),
-        h("p", null, trip.route.join(" → ") + "。朝は世界遺産の街、昼は海、夜は山の上の森。マングローブの漁村、洞窟探検、苔の森、ツインタワー、帰りに上海までねじ込む欲ばりプラン。")
+        h("p", null, trip.route.join(" → ") + "。朝は世界遺産の街、昼は海、夜は山の上の森。マングローブの漁村、洞窟探検、川エビ、ホタル、ツインタワー、帰りに上海までねじ込む欲ばりプラン。")
       )
     );
 

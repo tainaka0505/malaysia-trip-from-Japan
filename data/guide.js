@@ -62,7 +62,7 @@ App.data.guide = [
       { level: "must", t: "Grab", d: "配車（タクシー）と出前。値段が先に決まるので安心。日本で登録しておく。" },
       { level: "must", t: "KTMB Mobile（KITS）", d: "ETS（電車）の予約。発車の約1か月前から買える。早いほど安い。" },
       { level: "info", t: "MyRapid PULSE", d: "ペナンとKLのバスの位置がわかる。" },
-      { level: "info", t: "Google マップ（オフライン地図も）", d: "ペナン、イポー、キャメロン、KL、上海の地図を事前にダウンロード。" },
+      { level: "info", t: "Google マップ（オフライン地図も）", d: "ペナン、イポー、KL、上海の地図を事前にダウンロード。" },
       { level: "info", t: "Google 翻訳", d: "マレー語・中国語のメニュー読み取りに。" },
     ],
   },

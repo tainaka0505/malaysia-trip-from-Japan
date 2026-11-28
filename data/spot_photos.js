@@ -24,10 +24,6 @@ App.data.spotPhotos = {
 "f": "img/spots/bukitlarut.jpg",
 "c": "SRTG / CC BY-SA 3.0 / Wikimedia Commons（Greenery at Maxwell, Bukit Larut.jpg）"
 },
-"cameron": {
-"f": "img/spots/cameron.jpg",
-"c": "Jakub Hałun / CC BY 4.0 / Wikimedia Commons（Cameron Bharat Tea Plantation, Cameron Highlands, Malaysia, 20250829 1535 4120.jpg）"
-},
 "chewjetty": {
 "f": "img/spots/chewjetty.jpg",
 "c": "Cmglee / CC BY-SA 3.0 / Wikimedia Commons（Cmglee Penang Chew Jetty view.jpg）"
@@ -159,10 +155,6 @@ App.data.spotPhotos = {
 "mosque": {
 "f": "img/spots/mosque.jpg",
 "c": "CEphoto, Uwe Aranas / CC BY-SA 3.0 / Wikimedia Commons（Kuala Lumpur Malaysia National-Mosque-02.jpg）"
-},
-"mossy": {
-"f": "img/spots/mossy.jpg",
-"c": "Pro QueeNia / CC BY-SA 4.0 / Wikimedia Commons（Trees through the misty, Mossy Forest, Cameron Highlands.jpg）"
 },
 "nationalpark": {
 "f": "img/spots/nationalpark.jpg",
