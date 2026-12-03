@@ -580,6 +580,17 @@ input.mono,.input.mono{font-family:var(--f-body);font-size:16px}
 .zd-head h2{font-size:1.55rem;line-height:1.45;margin:6px 0 4px}
 .zd-area{font-size:.8rem;color:#6b5f57}
 .zd-stay{display:inline-flex;gap:6px;align-items:center;background:#fff;border-radius:999px;padding:3px 12px 3px 4px;font:700 12.5px var(--f-maru);max-width:100%}
+button.zd-stay{border:0;cursor:pointer;color:inherit;text-align:left}
+.zd-stay u{text-decoration:none;flex:none;color:var(--z-plum);font-size:11px;margin-left:2px}
+.ht-mine{margin-bottom:22px}
+.ht-mylist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.ht-my{display:flex;flex-direction:column;gap:3px;text-align:left;background:#fff;border:2px solid #2b2b2b;border-radius:14px;padding:0 0 10px;overflow:hidden;cursor:pointer;color:inherit;font:inherit;box-shadow:3px 3px 0 #2b2b2b}
+.ht-my .ht-ph{aspect-ratio:16/9;margin-bottom:6px}
+.ht-my>b,.ht-my>span{padding:0 12px}
+.ht-my-d{font:700 12px var(--f-maru);color:var(--z-plum)}
+.ht-booked{background:#fff6d6;border:2px dashed #c9a227;border-radius:12px;padding:10px 14px;margin:10px 0}
+.ht-booked>b{display:block;font:700 15px var(--f-head);margin-bottom:4px}
+.ht-booked .kv{margin:4px 0}
 .zd-stay i{font-style:normal;flex:none;background:var(--z-plum);color:#fff;border-radius:999px;padding:1px 8px;font-size:10.5px}
 .zd-tl{list-style:none;margin:14px 0 0;padding:0 18px}
 @media (min-width:900px){.zd-tl{padding:0 4px}}
@@ -736,7 +747,7 @@ const FILES = [
   "modules/itinerary.js", "modules/map.js", "modules/spots.js", "modules/transit.js", "modules/split.js",
   "modules/packing.js", "modules/guide.js", "modules/hotels.js",
 ];
-const V = "202612040335";
+const V = "202612040400";
 async function boot(pass) {
   for (const f of FILES) {
     await new Promise((ok) => {

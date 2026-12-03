@@ -122,7 +122,9 @@ App.register({
               h("span", null, "予定", h("b", null, String(d.items.length)), "コ"),
               h("span", null, "移動", h("b", null, String(nMove)), "回"),
               times.length ? h("span", null, "最後", h("b", null, times[times.length - 1])) : null),
-            d.stay ? h("span", { class: "zd-stay" }, h("i", null, "今夜の宿"), h("span", null, d.stay)) : null
+            d.stay ? (() => { const ht = (App.data.hotels || []).find((x) => x.booked && x.booked.date === d.date);
+              return ht ? h("button", { class: "zd-stay", onclick: () => go("hotels", { hotel: ht.id }) }, h("i", null, "今夜の宿"), h("span", null, d.stay), h("u", null, "詳しく ›"))
+                : h("span", { class: "zd-stay" }, h("i", null, "今夜の宿"), h("span", null, d.stay)); })() : null
           ),
           h("ol", { class: "zd-tl" },
             d.items.map((it) => {

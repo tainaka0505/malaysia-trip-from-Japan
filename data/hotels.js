@@ -5,6 +5,7 @@
    score: Booking.com のクチコミ点（10点満点）と件数
    vibe:  どんな雰囲気か / sells: 売り / fac: 施設（プール・スパ・食事など） / rooms: 部屋 / note: 注意
    img:   公式サイトの写真URL（先頭が表紙）。予約サイトの写真は build が data/hotel_imgs.js に入れる
+   booked: 予約済みの宿 { date(泊まる日), nights, addr, inout, pay, memo }。ホテル画面の一番上と、日程の「今夜の宿」から開ける
    写真は各ホテルのサイトから直接読み込む（このアプリには保存しない）ので、オフラインでは表示されない */
 App.data.hotelTiers = [
   { id: "hi", name: "高級・リゾート", short: "高級" },
@@ -55,6 +56,7 @@ App.data.hotels = [
     off: "https://www.marriott.com/en-us/hotels/penlp-lone-pine-penang-a-tribute-portfolio-resort/overview/",
     img: ["https://cache.marriott.com/is/image/marriotts7prod/tx-penlp-seafacing-view-32300:Wide-Hor?wid=1336&fit=constrain", "https://cache.marriott.com/is/image/marriotts7prod/tx-penlp-swimming-pool-31213-36466:Classic-Hor?wid=856&fit=constrain", "https://cache.marriott.com/is/image/marriotts7prod/tx-penlp-spa-12615:Wide-Hor?wid=1318&fit=constrain"] },
   { id: "parkroyalpg", area: "penang", tier: "hi", name: "パークロイヤル・ペナン・リゾート", en: "PARKROYAL Penang Resort", zone: "バトゥ・フェリンギ（ビーチ）",
+    booked: { date: "2027-02-27", nights: "2/27（土）〜2/28（日）1泊", addr: "Batu Ferringhi Beach, 11100 Penang", inout: "チェックイン 15:00〜／チェックアウト 12:00まで", pay: "支払い済み：MYR614.24（約23,800円、2人分）。公式サイトの Member Advance Purchase", memo: "2/27は朝にチェックアウトした荷物を持ってジョージタウン→昼にここへ。部屋に入れるのは15:00から（それまでフロントに荷物を預けてプールや浜へ）。2/28の朝食ビュッフェ付きかは予約メールで確認。" },
     price: "RM430〜1,300前後", bk: "空室なし（10/11時点）", score: "9.0（6,023件）",
     vibe: "夜市の通りに面した、にぎやかで便利な大型ビーチリゾート。家族連れが多く明るい雰囲気で、「太陽・砂・海」を全部楽しむタイプ。",
     sells: ["ウォーターパーク（Amazonia）とキッズクラブ", "浜辺のイタリアン「Gustoso By The Beach」とサンセットバー", "夜市まで徒歩すぐ"],
@@ -71,6 +73,16 @@ App.data.hotels = [
     note: "2026年3月から客室の改装工事のお知らせあり（公式サイト）。",
     off: "https://hotel.hardrock.com/penang/",
     img: ["https://hotel.hardrock.com/penang/files/6069/hrh_penang_Pool.jpeg"] },
+  { id: "iconicpg", area: "penang", tier: "mid", name: "アイコニック・リージェンシー", en: "Iconic Regency Service Residences", zone: "スンガイ・ニボン（空港とジョージタウンの間）",
+    booked: { date: "2027-02-26", nights: "2/26（金）〜2/27（土）1泊", addr: "239, Jalan Sultan Azlan Shah, Sungai Nibong, 11900 Gelugor, Penang", inout: "チェックイン 15:00〜（終わりの時間なし）／チェックアウト 12:00まで", pay: "支払い済み：合計10,142円（たいごが立て替え、割り勘）", memo: "着くのは22時ごろ。到着時間を宿にメッセージしておく。チェックインのとき保証金 MYR200（カードか現金、チェックアウトで返金）と、市の宿泊税 MYR2/室・泊がかかることがある。" },
+    price: "1泊 MYR230前後〜（日による）", score: "9.1（Trip.com・608件）", scoreSrc: 1,
+    vibe: "2025年にできたばかりの、42階建てのサービスアパートメント。部屋がキッチン・洗濯機つきのマンションの一室みたいに広く、屋上のインフィニティプールからペナン大橋と海が見える。空港から車で約15分。",
+    sells: ["屋上のインフィニティプール（ペナン大橋が見える）", "新しくて広い部屋（スタジオ46㎡〜）。キッチン・冷蔵庫・電子レンジ・洗濯機つき", "空港から約15分。ジョージタウンへは車で20〜30分"],
+    fac: ["屋上プール・子ども用プール、スチームルーム、ジム（無料）", "朝食ビュッフェ 6:00〜10:30（別料金、大人 MYR75〜81前後）", "24時間フロント、荷物預かり（無料）、コインランドリー、売店", "クイーンズベイ・モール（大型ショッピングモール）まで車で約3分"],
+    rooms: "スタジオ（キングベッド、46㎡）、バルコニー付き1ベッドルーム（60㎡、一部海が見える）、2〜3ベッドルームのファミリー向けなど。",
+    note: "クチコミの不満：エレベーターの待ちが長いことがある、部屋の掃除のムラ、車がないと周りに歩いて行ける店が少ない。夜に着いて朝出るだけなら問題なし。",
+    off: "https://www.iconicregency.com/",
+    img: ["https://ak-d.tripcdn.com/images/1mc5q12000tr49oszBAEC_R_960_660_R5_D.jpg", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/637400769.jpg?k=6876ec16102be7e472af7a7c9680c401e838c804c9826dbedb7b68f9758e05d0&o=", "https://ak-d.tripcdn.com/images/1mc6012000htz9kge1455_R_960_660_R5_D.jpg", "https://ak-d.tripcdn.com/images/1mc2w12000hdo3wyaA7A6_R_960_660_R5_D.jpg"] },
   { id: "campbell", area: "penang", tier: "mid", name: "キャンベル・ハウス", en: "Campbell House", zone: "ジョージタウン",
     price: "RM300〜500前後", bk: "RM490", score: "9.2（509件）",
     vibe: "1903年の建物を改装した、部屋数の少ない上品なブティックホテル。イタリアンのレストランと図書室がある。",
@@ -167,6 +179,15 @@ App.data.hotels = [
   { id: "frenchipoh", area: "ipoh", tier: "mid", name: "フレンチ・ホテル", en: "French Hotel", zone: "新市街（メモリーレーンまで徒歩2分）",
     price: "RM130前後〜", bk: "空室なし（10/11時点）", score: "8.2（436件）",
     vibe: "食べ歩きの店に囲まれたモダンなホテル。", sells: ["芽菜鶏・点心の店まで歩ける", "バスタブ付き"], fac: [], rooms: "", note: "", img: [] },
+  { id: "dequinton", area: "ipoh", tier: "low", name: "デ・クイントン・ホテル", en: "De Quinton Hotel", zone: "新市街（Jalan Theatre）",
+    booked: { date: "2027-02-28", nights: "2/28（日）〜3/1（月）1泊", addr: "29, 31, Jalan Theatre, 30300 Ipoh", inout: "チェックイン 15:00〜0:00／チェックアウト 12:00まで", pay: "MYR154.70（約6,000円、2人分）。2/23ごろクレジットカードから自動で引き落とし（現地での支払いはなし）", memo: "イポー駅に20:00着 → Grabで約5分。チェックインは0:00まで。ドリアンとマンゴスチンは持ち込み禁止。" },
+    price: "1泊 MYR120〜160前後", score: "4.6/5（Skyscanner集計・1,948件）", scoreSrc: 1,
+    vibe: "イポー新市街の、小さめでこぎれいなブティックホテル。名物のもやしチキン（ロウウォン）や豆花（ファニーマウンテン）の店まで歩いて行ける、食べ歩きにちょうどいい場所。",
+    sells: ["ロウウォン（もやしチキン）、タッキー、ファニーマウンテンの豆花まで歩いて行ける", "部屋と水まわりがきれいで、備品が新しいというクチコミが多い", "フロントが親切で、地元の食べ物を教えてくれる"],
+    fac: ["24時間フロント（英語・マレー語・中国語）", "エアコン、シャワー、アメニティ、テレビ、無料Wi-Fi、ドライヤー、湯わかし", "駐車場（有料）、全館禁煙", "レストランはなし（朝ごはんは近くの店で）"],
+    rooms: "コージー・ダブル、スタンダード、デラックスなど。窓なしの部屋（Windowless）もあるので、予約した部屋のタイプを確認。",
+    note: "クチコミの不満：部屋がせまい、壁が薄くて他の階の音が聞こえることがある。1泊だけ寝るなら十分。",
+    img: ["https://images.getaroom-cdn.com/image/upload/s--kS06Dvuc--/c_limit,e_improve,fl_lossy.immutable_cache,h_940,q_auto:good,w_940/v1769570528/546809cd3c67374c75ca971bd2992e927030f5f2?_a=BACAEuEv&atc=e7cd1cfa", "https://images.getaroom-cdn.com/image/upload/s--qaKgL6Ev--/c_limit,e_improve,fl_lossy.immutable_cache,h_940,q_auto:good,w_940/v1769570539/0595245233a4fac03f36b4ef31442b5395bdbda5?_a=BACAEuEv&atc=e7cd1cfa", "https://images.getaroom-cdn.com/image/upload/s--elc_wci1--/c_limit,e_improve,fl_lossy.immutable_cache,h_940,q_auto:good,w_940/v1769570530/f414bf8358cafff9ecb914b88f0222907e4f5ae8?_a=BACAEuEv&atc=e7cd1cfa"] },
   { id: "mupetite", area: "ipoh", tier: "low", name: "ミュー・プティット", en: "mu petite", zone: "イポー中心（250m）",
     price: "RM95前後", bk: "RM95", score: "8.5（253件）",
     vibe: "中心部の小さな新しい宿。", sells: ["この値段で中心部・クチコミ8点台"], fac: [], rooms: "", note: "", img: [] },
