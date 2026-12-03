@@ -16,6 +16,10 @@ App.data.spotPhotos = {
 "f": "img/spots/batuclimb.jpg",
 "c": "Bernard Spragg. NZ from Christchurch, New Zealand / CC0 / Wikimedia Commons（Batu Caves. Kuala Lumpur, Malaysia. (17721587095).jpg）"
 },
+"parkroyal": {
+"f": "https://www.panpacific.com/content/dam/pphg-revamp/en/prpen/pr2-0/homepage/PRPEN_Property_Introduction_Image_2.jpg",
+"c": "PARKROYAL Penang Resort 公式サイト（ネットがないと表示されません）"
+},
 "batuferringhi": {
 "f": "img/spots/batuferringhi.jpg",
 "c": "Marek Ślusarczyk (Tupungato) Photo portfolio / CC BY 3.0 / Wikimedia Commons（33 Batu Ferringhi beach, Penang, Malaysia.jpg）"

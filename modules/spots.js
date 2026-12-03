@@ -22,7 +22,7 @@ App.register({
     function photo(s, cls, eager) {
       const p = photos[s.id];
       if (!p) return h("div", { class: "mz-ph noimg " + (cls || "") }, h("span", null, areaOf(s.area).kicker || ""), h("b", null, s.en));
-      return h("div", { class: "mz-ph " + (cls || "") }, h("img", { src: p.f, alt: s.name, loading: eager ? "eager" : "lazy", decoding: "async" }));
+      return h("div", { class: "mz-ph " + (cls || "") }, h("img", { src: p.f, alt: "", loading: eager ? "eager" : "lazy", decoding: "async", referrerpolicy: "no-referrer", onerror: (e) => { e.target.style.visibility = "hidden"; } }));
     }
 
     function detail(s) {

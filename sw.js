@@ -1,6 +1,6 @@
 /* オフライン用：一度開いたファイルは保存して、ネットがなくても使えるようにする */
-const SHELL = "mt-shell-202612040400";
-const DATA = "mt-data-202612040400"; // 地図データを作り直したらここも変える（古い保存を消して取り直す）
+const SHELL = "mt-shell-202612040420";
+const DATA = "mt-data-202612040420"; // 地図データを作り直したらここも変える（古い保存を消して取り直す）
 const SHELL_FILES = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/apple-touch-icon.png", "vendor/maplibre-gl.js", "vendor/maplibre-gl.css", "vendor/firebase-app-compat.js", "vendor/firebase-auth-compat.js", "vendor/firebase-firestore-compat.js", "core/config.js", "core/router-worker.js", "core/app.js", "core/icons.js", "core/store.js", "data/ets.js", "data/guide.js", "data/hotel_imgs.js", "data/hotels.js", "data/split_seed.js", "data/spot_photos.js", "data/spots.js", "data/transport.js", "data/trip.js", "modules/guide.js", "modules/hotels.js", "modules/itinerary.js", "modules/map.js", "modules/packing.js", "modules/split.js", "modules/spots.js", "modules/transit.js"];
 
 self.addEventListener("install", (e) => {

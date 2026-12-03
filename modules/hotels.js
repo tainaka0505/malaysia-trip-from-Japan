@@ -31,6 +31,7 @@ App.register({
       return h("button", { class: "chip" + (on ? " on" : ""), "aria-pressed": on ? "true" : "false", onclick: (e) => { e.stopPropagation(); on ? col.remove(x.id) : col.set(x.id, { at: Date.now() }); } }, icon("star"), on ? "候補に入れた" : "候補に入れる");
     }
 
+    let closeS = null;
     function detail(x) {
       const list = imgsOf(x);
       const strip = h("div", { class: "ht-strip" });
@@ -66,6 +67,7 @@ App.register({
         x.rooms ? [h("h3", null, "部屋"), h("p", null, x.rooms)] : null,
         x.note ? h("div", { class: "note" }, icon("info"), h("span", null, x.note)) : null,
         h("div", { class: "mz-actions" },
+          x.spot ? h("button", { class: "btn primary", onclick: () => { if (closeS) closeS(); App.go("spots", { spot: x.spot }); } }, icon("ext"), "観光ガイドを見る") : null,
           pickBtn(x),
           x.off ? h("a", { class: "btn", href: x.off, target: "_blank", rel: "noopener" }, icon("ext"), "公式サイト") : null,
           h("a", { class: "btn", href: "https://www.booking.com/searchresults.ja.html?ss=" + encodeURIComponent(x.en), target: "_blank", rel: "noopener" }, icon("ext"), "Booking.comで見る"),
@@ -73,7 +75,7 @@ App.register({
         ),
         h("p", { class: "muted small" }, "写真は各ホテルの公式サイトと予約サイトから直接読み込んでいます（ネットがないと表示されません）。")
       );
-      sheet(x.name, body);
+      closeS = sheet(x.name, body);
     }
 
     const card = (x) => {
